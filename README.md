@@ -234,18 +234,6 @@ Al publicar el proyecto en plataformas de hosting como **InfinityFree** o cualqu
 4. **Configuración de Conexión a Base de Datos:**
    Actualizar credenciales en `Config/Database.php` con los datos provistos por el panel de InfinityFree (host `sqlXXX.infinityfree.com`, usuario `if0_XXXXX`, contraseña y nombre de base de datos).
 
----
-
-## 👥 Usuarios de Prueba y Credenciales Oficiales
-
-Todas las contraseñas están encriptadas en la base de datos utilizando el algoritmo seguro **BCrypt** (`password_hash`).
-
-| Rol | Nombre Completo | Correo Electrónico | Contraseña | Panel Asignado |
-| :--- | :--- | :--- | :--- | :--- |
-| **Administrador** | Administrador General | `admin@soda.com` | `admin123` | `dashboard_admin` / `inventario` |
-| **Administradora** | Karen Galeano | `karen@sodaitaliana.com` | `admin123` | `dashboard_admin` / `inventario` |
-| **Cliente** | Cliente de Prueba | `cliente@soda.com` | `cliente123` | `dashboard_cliente` / `favoritos` |
-| **Cliente** | Karen Galeano | `karengaleano933@gmail.com` | `123456` | `dashboard_cliente` / `favoritos` |
 
 ---
 
