@@ -1,0 +1,760 @@
+/**
+ * Fancy Italian Soda - Página Nosotros (Public/css/nosotros.css)
+ * Paleta: Burdeos (#7a1238), Dorado (#c9a14a), Rosado claro (#fbe9f0), Blanco
+ * Tipografías: Playfair Display (títulos), Inter (texto)
+ */
+
+/* ══════════ 1. HERO NOSOTROS ══════════ */
+.nosotros-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 16px 44px 0;
+    background: linear-gradient(90deg, #fcebf1 0%, #faeff3 42%, #f4d6e6 78%, #eed0e2 100%);
+    min-height: 400px;
+    overflow: hidden;
+}
+
+/* Hojas verdes en esquinas (recorte limpio sin puntito suelto en hoja-izq.png) */
+.nosotros-hero .hero-leaf-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 95px;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: multiply;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 78% 45%, 78% 100%, 0 100%);
+}
+
+.nosotros-hero .hero-leaf-right {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 66px;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: multiply;
+}
+
+/* Columna Izquierda: Tagline, Título "Nosotros" y Párrafo */
+.nosotros-hero-content {
+    max-width: 640px;
+    flex: 1 1 54%;
+    z-index: 8;
+    position: relative;
+    padding: 18px 0 72px;
+    margin-left: 55px;
+}
+
+.nosotros-hero-content .hero-tagline-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.nosotros-hero-content .hero-tagline-line {
+    width: 38px;
+    height: 1.5px;
+    background: var(--color-burgundy);
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+.nosotros-hero-content .hero-tagline-text {
+    font-size: 11.5px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--color-burgundy);
+    font-weight: 700;
+}
+
+.nosotros-hero-title {
+    font-family: var(--font-serif);
+    font-size: 82px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--color-burgundy);
+    line-height: 1.05;
+    margin: 6px 0 18px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    letter-spacing: -0.5px;
+}
+
+.nosotros-hero-title .hero-title-leaf-svg {
+    width: 46px;
+    height: 46px;
+    stroke: var(--color-gold);
+    fill: none;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+    transform: translateY(-4px);
+}
+
+.nosotros-hero-desc {
+    font-size: 17.5px;
+    color: #421622;
+    line-height: 1.62;
+    margin: 0;
+    max-width: 575px;
+    font-weight: 500;
+}
+
+/* Columna Derecha: Blob rosado orgánico + Soda de Fresa + Rayitas burdeos */
+.nosotros-hero-visual {
+    position: relative;
+    flex: 0 0 42%;
+    max-width: 540px;
+    min-height: 360px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    align-self: flex-end;
+    margin-right: 16px;
+    z-index: 5;
+}
+
+.nosotros-hero-blob {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 450px;
+    max-width: 105%;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* nosotros-fresa-v2.png (recortada del diseño) ya trae la mancha rosada y las rayitas */
+.nosotros-hero-blob,
+.nosotros-sparks-right,
+.nosotros-sparks-left-low {
+    display: none !important;
+}
+
+.nosotros-fresa-stage {
+    position: relative;
+    z-index: 3;
+    width: 540px;
+    max-width: 100%;
+    /* Solo el borde inferior de la foto queda detrás de la onda (z-index 7) */
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+/* Superficie rosada clara continua detrás de la base de la soda */
+.nosotros-fresa-stage::before {
+    content: "";
+    position: absolute;
+    left: -35%;
+    right: -35%;
+    bottom: -28px;
+    height: 120px;
+    background: radial-gradient(ellipse 64% 58% at 50% 54%, rgba(248, 220, 233, 0.8) 0%, rgba(250, 231, 240, 0.4) 48%, rgba(251, 233, 240, 0) 76%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.nosotros-fresa-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 3;
+    /* Solo arriba y a los lados (la base la tapa la onda) */
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, black 4%, black 100%),
+        linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, transparent 0%, black 4%, black 100%),
+        linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-composite: intersect;
+}
+
+.nosotros-sparks-right {
+    position: absolute;
+    top: 46px;
+    right: -18px;
+    width: 34px;
+    height: 34px;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.nosotros-sparks-left-low {
+    position: absolute;
+    top: 132px;
+    left: -12px;
+    width: 26px;
+    height: 26px;
+    z-index: 6;
+    pointer-events: none;
+}
+
+/* Onda burdeos/dorada gruesa (~10px izq → ~45px der) cubriendo la base de la soda */
+.nosotros-hero-wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 68px;
+    z-index: 7;
+    pointer-events: none;
+}
+
+/* ══════════ 2. ¿POR QUÉ ELEGIR SODA ITALIANA? ══════════ */
+.nosotros-why-section {
+    padding: 26px 44px 26px;
+    background-color: var(--color-pink-bg);
+}
+
+.nosotros-why-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+}
+
+.nosotros-why-section .section-header {
+    margin-bottom: 22px;
+}
+
+.nosotros-why-section .section-title {
+    font-family: 'Baloo 2', var(--font-sans);
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--color-burgundy);
+    letter-spacing: -0.2px;
+}
+
+.nosotros-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.nosotros-values-grid .value-card {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 22px;
+    border-radius: 22px;
+}
+
+.nosotros-values-grid .value-circle-icon {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+.nosotros-values-grid .value-card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.nosotros-values-grid .value-card-body h3 {
+    font-family: 'Baloo 2', var(--font-sans);
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--color-burgundy);
+    line-height: 1.18;
+    margin: 0 0 6px 0;
+}
+
+.nosotros-values-grid .value-card-body p {
+    font-size: 13.8px;
+    line-height: 1.5;
+    color: #3d212b;
+}
+
+/* ══════════ 3. NUESTRA ESENCIA ══════════ */
+.nosotros-essence-section {
+    position: relative;
+    padding: 28px 44px 72px;
+    background-color: var(--color-pink-bg);
+    overflow: hidden;
+}
+
+.essence-grid {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.04fr 1fr;
+    gap: 56px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.essence-media-wrap {
+    position: relative;
+}
+
+.essence-sparks-svg {
+    position: absolute;
+    top: -12px;
+    left: -34px;
+    width: 44px;
+    height: 44px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.essence-photo-card {
+    border-radius: 44px;
+    overflow: hidden;
+    aspect-ratio: 560 / 227;
+    background: transparent;
+    border: none;
+    box-shadow: 0 14px 36px rgba(122, 18, 56, 0.11);
+}
+
+.essence-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+}
+
+.essence-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-right: 12px;
+}
+
+.essence-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.essence-heart-icon {
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border: none;
+    color: var(--color-burgundy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.essence-heart-icon svg {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: var(--color-burgundy);
+    stroke-width: 2.3;
+}
+
+.essence-title {
+    font-family: 'Baloo 2', var(--font-sans);
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--color-burgundy);
+    margin: 0;
+    line-height: 1.12;
+    letter-spacing: -0.3px;
+}
+
+.essence-quote-box {
+    position: relative;
+    border-left: none;
+    padding: 4px 0 4px 24px;
+    margin: 0;
+}
+
+.essence-quote-box::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 5px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #eed284 0%, #c9a14a 55%, #b3862b 100%);
+}
+
+.essence-quote-text {
+    font-size: 20px;
+    line-height: 1.58;
+    color: #3a262d;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* Onda dorada decorativa abajo a la derecha */
+.essence-gold-wave-svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 44%;
+    max-width: 680px;
+    height: 96px;
+    pointer-events: none;
+    z-index: 1;
+    /* La franja dorada se desvanece abajo en vez de terminar en línea recta */
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
+}
+
+/* ─── Versión dentro del INICIO (index.php) ─── */
+/* El fondo arranca con el mismo rosado de la sección de productos y se funde hacia el degradado,
+   así no se ve un borde recto entre secciones */
+.nosotros-hero--inicio {
+    background:
+        linear-gradient(180deg, var(--color-pink-bg, #fbe9f0) 0%, rgba(251, 233, 240, 0) 80px),
+        linear-gradient(90deg, #fcebf1 0%, #faeff3 42%, #f4d6e6 78%, #eed0e2 100%);
+}
+/* Hojas completas (fondo transparente) en lugar de los recortes de esquina */
+.nosotros-hero--inicio .hero-leaf-left {
+    top: 18px;
+    left: 6px;
+    width: 62px;
+    clip-path: none;
+    transform: rotate(-28deg);
+    filter: drop-shadow(0 6px 10px rgba(60, 90, 20, 0.18));
+}
+.nosotros-hero--inicio .hero-leaf-right {
+    top: 48px;
+    right: 14px;
+    width: 56px;
+    transform: scaleX(-1) rotate(-22deg);
+    filter: drop-shadow(0 6px 10px rgba(60, 90, 20, 0.18));
+}
+
+/* ══════════ 4. RESPONSIVE (1536, 1200, 900, 390px sin scroll horizontal) ══════════ */
+@media (max-width: 1360px) {
+    .nosotros-hero-title {
+        font-size: 70px;
+    }
+
+    .nosotros-fresa-stage {
+        width: 460px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .nosotros-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .essence-grid {
+        gap: 36px;
+    }
+}
+
+@media (max-width: 900px) {
+    .nosotros-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px 0;
+        min-height: auto;
+        gap: 12px;
+    }
+
+    .nosotros-hero .hero-leaf-left {
+        width: 58px;
+    }
+
+    .nosotros-hero .hero-leaf-right {
+        width: 44px;
+        top: 28px;
+    }
+
+    .nosotros-hero-content {
+        max-width: 100%;
+        margin-left: 0;
+        padding: 10px 0 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nosotros-hero-title {
+        font-size: 48px;
+        justify-content: center;
+        margin: 6px 0 14px;
+    }
+
+    .nosotros-hero-title .hero-title-leaf-svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nosotros-hero-desc {
+        font-size: 15.5px;
+        max-width: 520px;
+    }
+
+    .nosotros-hero-visual {
+        width: 100%;
+        max-width: 360px;
+        min-height: 290px;
+        margin-right: 0;
+        align-self: center;
+    }
+
+    .nosotros-hero-blob {
+        width: 310px;
+        bottom: 22px;
+    }
+
+    .nosotros-fresa-stage {
+        width: 260px;
+        margin-bottom: 26px;
+    }
+
+    .nosotros-sparks-right {
+        top: 28px;
+        right: -6px;
+        width: 26px;
+        height: 26px;
+    }
+
+    .nosotros-sparks-left-low {
+        top: 96px;
+        left: -4px;
+        width: 22px;
+        height: 22px;
+    }
+
+    .nosotros-hero-wave {
+        height: 48px;
+    }
+
+    .nosotros-why-section {
+        padding: 32px 20px 24px;
+    }
+
+    .nosotros-essence-section {
+        padding: 24px 20px 56px;
+    }
+
+    .essence-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .essence-photo-card {
+        border-radius: 30px;
+    }
+
+    .essence-sparks-svg {
+        top: -16px;
+        left: -8px;
+        width: 34px;
+        height: 34px;
+    }
+
+    .essence-copy {
+        padding-right: 0;
+    }
+
+    .essence-title {
+        font-size: 28px;
+    }
+
+    .essence-quote-text {
+        font-size: 15.5px;
+    }
+
+    .essence-gold-wave-svg {
+        width: 80%;
+        height: 62px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nosotros-values-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .nosotros-why-section {
+        padding: 28px 16px 20px;
+    }
+
+    .nosotros-why-section .section-title {
+        font-size: 21px;
+    }
+
+    .nosotros-essence-section {
+        padding: 20px 16px 52px;
+    }
+
+    .nosotros-hero-title {
+        font-size: 42px;
+    }
+
+    .nosotros-hero-content .hero-tagline-text {
+        font-size: 10.5px;
+        letter-spacing: 2px;
+    }
+
+    .nosotros-hero-content .hero-tagline-line {
+        width: 24px;
+    }
+
+    .essence-photo-card {
+        border-radius: 26px;
+    }
+
+    .essence-quote-box {
+        padding-left: 18px;
+    }
+}
+
+/* Enlace "Conoce más sobre nosotros" (solo en la sección del inicio) */
+.nosotros-hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    background: #7a1238;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(122, 18, 56, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.nosotros-hero-link:hover,
+.nosotros-hero-link:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(122, 18, 56, 0.3);
+}
+
+/* ══════════ 5. SODA DEL HERO (contacto-fresa.png: vaso completo con fresas, hielo y mancha propia) ══════════ */
+/* La imagen trae su propia mancha rosada y rayitas: se ocultan las del SVG para no duplicarlas */
+.nosotros-hero-blob,
+.nosotros-sparks-left-low {
+    display: none;
+}
+
+.nosotros-fresa-stage,
+.nosotros-fresa-stage::before {
+    background: none;
+}
+
+/* Sin z-index en esta cadena: si no, se crea un contexto aislado y el multiply no ve el fondo rosado */
+.nosotros-hero-visual,
+.nosotros-fresa-stage,
+.nosotros-fresa-img {
+    z-index: auto;
+}
+
+.nosotros-fresa-stage {
+    width: 380px;
+    /* La base del vaso, las fresas y el hielo quedan por encima de la onda */
+    margin-bottom: 44px;
+}
+
+.nosotros-fresa-img {
+    /* El fondo blanco de la foto se funde con el degradado rosado del hero */
+    mix-blend-mode: multiply;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+@media (max-width: 1360px) {
+    .nosotros-fresa-stage {
+        width: 340px;
+    }
+}
+
+@media (max-width: 900px) {
+    .nosotros-fresa-stage {
+        width: 250px;
+        margin-bottom: 36px;
+    }
+}
+
+/* ══════════ 6. TARJETAS "¿POR QUÉ ELEGIR...?" (degradado, onda inferior, rayitas y línea de color) ══════════ */
+.nosotros-values-grid .value-card {
+    position: relative;
+    overflow: visible;
+    padding-bottom: 46px;
+    background: linear-gradient(180deg, #ffffff 0%, var(--val-soft) 100%);
+    border: 1.5px solid var(--val-border);
+}
+
+.nosotros-values-grid .val-rose   { --val-color: #e2638f; --val-soft: #fde9f0; --val-border: #f7cfdd; --val-wave: #f6c3d4; }
+.nosotros-values-grid .val-mint   { --val-color: #5fb565; --val-soft: #eaf7ea; --val-border: #cfeacf; --val-wave: #c4e6c4; }
+.nosotros-values-grid .val-butter { --val-color: #e8b730; --val-soft: #fff6dc; --val-border: #f6e3a8; --val-wave: #f7dd94; }
+.nosotros-values-grid .val-lilac  { --val-color: #9a6fe0; --val-soft: #f1eafd; --val-border: #ddd0f7; --val-wave: #d6c6f5; }
+
+/* Onda de color en la parte inferior de la tarjeta */
+.nosotros-values-grid .value-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42px;
+    background: var(--val-wave);
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 42' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C 60 4, 110 36, 170 22 C 220 10, 265 6, 300 18 L 300 42 L 0 42 Z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 42' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C 60 4, 110 36, 170 22 C 220 10, 265 6, 300 18 L 300 42 L 0 42 Z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    pointer-events: none;
+}
+
+/* Rayitas de color sobre la esquina superior izquierda */
+.nosotros-values-grid .value-sparks {
+    position: absolute;
+    top: -16px;
+    left: -10px;
+    width: 30px;
+    height: 30px;
+    background: var(--val-color);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cline x1='5' y1='12' x2='12' y2='18'/%3E%3Cline x1='13' y1='4' x2='16' y2='14'/%3E%3Cline x1='25' y1='6' x2='20' y2='15'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cline x1='5' y1='12' x2='12' y2='18'/%3E%3Cline x1='13' y1='4' x2='16' y2='14'/%3E%3Cline x1='25' y1='6' x2='20' y2='15'/%3E%3C/svg%3E") no-repeat center / contain;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Línea vertical de color junto al título y el texto */
+.nosotros-values-grid .value-card-body {
+    position: relative;
+    z-index: 1;
+    border-left: 2.5px solid var(--val-color);
+    padding-left: 14px;
+}
+
+.nosotros-values-grid .value-circle-icon {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tarjetas más compactas: menos espacio vacío abajo y onda más baja */
+.nosotros-values-grid {
+    align-items: stretch;
+}
+
+.nosotros-values-grid .value-card {
+    padding-bottom: 30px;
+}
+
+.nosotros-values-grid .value-card::after {
+    height: 26px;
+}
+
+.nosotros-values-grid .value-card-body p {
+    line-height: 1.45;
+    margin-bottom: 0;
+}

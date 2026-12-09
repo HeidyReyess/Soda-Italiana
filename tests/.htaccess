@@ -1,0 +1,2 @@
+# Prohibir el acceso directo a cualquier archivo de pruebas por navegador
+Require all denied

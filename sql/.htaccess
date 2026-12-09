@@ -1,0 +1,3 @@
+# Soda Italiana - sql/
+# Bloquear todo acceso directo desde el navegador
+Require all denied

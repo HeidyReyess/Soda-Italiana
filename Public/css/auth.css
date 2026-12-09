@@ -1,0 +1,1249 @@
+/**
+ * Fancy Italian Soda - Authentication Styles (Login & Registro) — Rediseño Fase 23
+ * Sodas libres sobre mancha rosada, tarjeta glassmorphism, ondas burdeos/doradas y burbujas
+ */
+
+.auth-body {
+    height: 100vh;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 240, 246, 0.45) 38%, rgba(248, 206, 226, 0) 70%),
+        radial-gradient(circle at 12% 32%, rgba(247, 189, 217, 0.55) 0%, rgba(251, 233, 240, 0) 50%),
+        radial-gradient(circle at 90% 42%, rgba(247, 189, 217, 0.52) 0%, rgba(251, 233, 240, 0) 52%),
+        linear-gradient(135deg, #fbe0ec 0%, #fdf2f7 48%, #f8d4e5 100%);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px 24px 0;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    box-sizing: border-box;
+}
+
+/* ─── Mancha Rosada Orgánica de Fondo ─── */
+.auth-organic-blob-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ─── Decoración Superior e Inferior: Ondas, Hoja y Hielos ─── */
+.login-decor-leaf-tl {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 185px;
+    height: auto;
+    pointer-events: none;
+    z-index: 12;
+}
+
+.login-decor-ice-bl {
+    position: absolute;
+    bottom: 68px;
+    left: 0;
+    width: 185px;
+    height: auto;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.login-decor-ice-br {
+    position: absolute;
+    bottom: 14px;
+    right: 0;
+    width: 215px;
+    height: auto;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.auth-top-waves-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 132px;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.auth-bottom-waves-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 118px;
+    pointer-events: none;
+    z-index: 6;
+}
+
+/* ─── Burbujas de Agua Transparentes (8 burbujas flotantes a los lados) ─── */
+.auth-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.55) 18%, rgba(255, 240, 248, 0.14) 55%, rgba(232, 165, 198, 0.28) 88%, rgba(255, 255, 255, 0.65) 100%);
+    box-shadow:
+        inset -2px -3px 6px rgba(176, 86, 126, 0.22),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.85),
+        0 4px 12px rgba(154, 48, 86, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+    z-index: 4;
+}
+
+.auth-bubble-1 { width: 34px; height: 34px; top: 19%; right: 3.4%; opacity: 0.9; }
+.auth-bubble-2 { width: 16px; height: 16px; top: 24.5%; right: 6.2%; opacity: 0.78; }
+.auth-bubble-3 { width: 28px; height: 28px; top: 55%; right: 2.2%; opacity: 0.82; }
+.auth-bubble-4 { width: 14px; height: 14px; top: 61%; right: 5.1%; opacity: 0.72; }
+.auth-bubble-5 { width: 32px; height: 32px; top: 51%; left: 4.5%; opacity: 0.85; }
+.auth-bubble-6 { width: 18px; height: 18px; top: 56%; left: 3%; opacity: 0.75; }
+.auth-bubble-7 { width: 22px; height: 22px; top: 28%; left: 10.5%; opacity: 0.68; }
+.auth-bubble-8 { width: 15px; height: 15px; bottom: 24%; right: 7.5%; opacity: 0.74; }
+
+/* ─── Encabezado de Marca Superior (Logo sin bandera) ─── */
+.auth-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 6px;
+    margin-bottom: 18px;
+    z-index: 12;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.auth-logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.auth-logo:hover {
+    transform: scale(1.02);
+}
+
+.auth-brand-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.auth-logo-icon-svg {
+    width: 76px;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.auth-logo-icon-svg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.auth-brand-name {
+    font-family: var(--font-serif);
+    font-size: 64px;
+    font-weight: 700;
+    font-style: italic;
+    color: #6b0d2f;
+    letter-spacing: -0.6px;
+    line-height: 1;
+}
+
+/* ─── Escenario Central: Sodas Libres + Tarjeta de Vidrio Superpuesta ─── */
+.auth-stage-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1380px;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    margin: auto 0;
+    padding-bottom: 36px;
+    box-sizing: border-box;
+}
+
+/* Lado Izquierdo: Sodas libres SIN tarjeta ni rectángulo */
+.auth-drinks-panel {
+    position: relative;
+    width: 675px;
+    height: 655px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    margin-right: -46px;
+    z-index: 5;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.login-drinks-full-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    display: block;
+    /* Difuminado suave en los 4 bordes para fundirse con el fondo rosado sin corte recto */
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 12%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 12%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* Lado Derecho: Tarjeta Translúcida Tipo Vidrio (Glassmorphism) */
+.auth-card {
+    position: relative;
+    background: rgba(255, 245, 248, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 255, 255, 0.78);
+    border-radius: 44px;
+    padding: 48px 54px 44px;
+    width: 650px;
+    max-width: 100%;
+    box-shadow:
+        0 22px 54px rgba(154, 48, 86, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    z-index: 10;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-card-register {
+    padding: 36px 52px 34px;
+}
+
+/* Encabezado de la Tarjeta (Título en 1 línea + Botón Casa a la derecha) */
+.auth-card-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 32px 0;
+    min-height: 66px;
+    padding-right: 104px;
+    padding-left: 34px;
+}
+
+.auth-card-register .auth-card-head {
+    margin-bottom: 22px;
+}
+
+.auth-card-title {
+    margin: 0;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    white-space: nowrap;
+    line-height: 1.05;
+}
+
+.title-iniciar {
+    font-family: var(--font-sans);
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #5c0928 0%, #8e1744 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.title-sesion {
+    font-family: var(--font-serif);
+    font-size: 54px;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #d7ae4d 0%, #b58222 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-right: 4px;
+}
+
+.auth-title-leaf {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    transform: translateY(-2px);
+}
+
+/* Botón de la Casa: píldora redondeada ~92x66px con borde burdeos 2px */
+.auth-home-btn {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 92px;
+    height: 66px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.52);
+    border: 2px solid #7a1238;
+    color: #7a1238;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 15;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-home-btn svg {
+    width: 28px;
+    height: 28px;
+    display: block;
+}
+
+.auth-home-btn:hover,
+.auth-home-btn:focus-visible {
+    background-color: #7a1238;
+    border-color: #7a1238;
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(122, 18, 56, 0.28);
+    outline: none;
+}
+
+/* ─── Campos del Formulario (Píldoras ~60px translúcidas) ─── */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.auth-form-register {
+    gap: 13px;
+}
+
+.auth-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.auth-input-icon {
+    position: absolute;
+    left: 24px;
+    width: 22px;
+    height: 22px;
+    stroke: #7a1238;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.auth-input {
+    width: 100%;
+    height: 60px;
+    padding: 0 54px 0 60px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(212, 166, 182, 0.85);
+    background: rgba(255, 255, 255, 0.72);
+    font-size: 16.5px;
+    color: #2b0b14;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+.auth-card-register .auth-input {
+    height: 52px;
+    font-size: 15.5px;
+}
+
+.auth-input::placeholder {
+    color: #7a5c66;
+    font-size: 16px;
+}
+
+.auth-card-register .auth-input::placeholder {
+    font-size: 15px;
+}
+
+.auth-input:focus {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: #7a1238;
+    box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.12);
+}
+
+.btn-toggle-password {
+    position: absolute;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #9e2a56;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: color 0.2s ease;
+    z-index: 2;
+}
+
+.btn-toggle-password:hover {
+    color: #7a1238;
+}
+
+/* ─── Fila de Opciones (Recordarme & ¿Olvidaste tu contraseña?) ─── */
+.auth-options-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 15px;
+    margin: 2px 6px 4px;
+    gap: 12px;
+}
+
+.auth-checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #2d141d;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.auth-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid rgba(196, 150, 166, 0.9);
+    border-radius: 6px;
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    background: rgba(255, 255, 255, 0.78);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.auth-checkbox:checked {
+    background: #7a1238;
+    border-color: #7a1238;
+}
+
+.auth-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.auth-forgot-link {
+    color: #7a1238;
+    text-decoration: none;
+    font-weight: 700;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+
+.auth-forgot-link:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+/* ─── Botón Principal "Iniciar Sesión →" (~66px, degradado burdeos + brillo suave) ─── */
+.btn-auth-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 66px;
+    padding: 0 28px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #65092b 0%, #9b1347 50%, #65092b 100%);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow:
+        0 10px 26px rgba(122, 18, 56, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+.auth-card-register .btn-auth-submit {
+    height: 58px;
+    font-size: 18.5px;
+    margin-top: 6px;
+}
+
+.btn-auth-submit:hover {
+    transform: translateY(-1.5px);
+    filter: brightness(1.06);
+    box-shadow:
+        0 14px 32px rgba(122, 18, 56, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-auth-submit:active {
+    transform: translateY(0);
+}
+
+.btn-auth-submit .submit-arrow {
+    font-size: 21px;
+    transition: transform 0.2s ease;
+}
+
+.btn-auth-submit:hover .submit-arrow {
+    transform: translateX(4px);
+}
+
+/* ─── Divisor con circulito "o" al centro ─── */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 4px 0;
+    position: relative;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1.5px;
+    background: rgba(214, 168, 184, 0.72);
+}
+
+.auth-divider span {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #7a1238;
+    color: #7a1238;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 248, 250, 0.85);
+}
+
+/* ─── Botón Continuar con Google (Píldora blanca translúcida) ─── */
+.btn-google-auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    height: 62px;
+    padding: 0 24px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1.5px solid rgba(212, 166, 182, 0.82);
+    color: #2b0b14;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(122, 18, 56, 0.06);
+    box-sizing: border-box;
+}
+
+.btn-google-auth:hover {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #c9869d;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(122, 18, 56, 0.11);
+}
+
+.google-icon-svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* ─── Enlace Inferior a Registro / Login ─── */
+.auth-switch-prompt {
+    font-size: 16.5px;
+    color: #2d141d;
+    text-align: center;
+    margin: 6px 0 0 0;
+    font-weight: 500;
+}
+
+.auth-switch-link {
+    color: #7a1238;
+    font-weight: 800;
+    text-decoration: none;
+    margin-left: 6px;
+    transition: opacity 0.2s ease;
+}
+
+.auth-switch-link:hover {
+    text-decoration: underline;
+    opacity: 0.88;
+}
+
+/* ─── Alertas y Modal ─── */
+.auth-alert-box {
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    text-align: center;
+    margin-bottom: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+
+.auth-alert-box.alert-error {
+    background: rgba(254, 226, 226, 0.92);
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+.auth-alert-box.alert-success {
+    background: rgba(220, 252, 231, 0.92);
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.auth-simple-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 11, 20, 0.45);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.auth-simple-modal.is-open {
+    display: flex;
+}
+
+.auth-simple-modal-content {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 28px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    border: 1.5px solid rgba(240, 210, 218, 0.9);
+    box-shadow: 0 16px 40px rgba(122, 18, 56, 0.2);
+    animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ─── Responsive: 1536x864 y 1366x768 (TODO cabe sin scroll) ─── */
+@media (max-height: 900px) and (min-width: 861px) {
+    .auth-body {
+        height: 100vh;
+        overflow: hidden;
+        padding: 12px 24px 0;
+    }
+
+    .auth-top-waves-svg {
+        height: 102px;
+    }
+
+    .auth-bottom-waves-svg {
+        height: 86px;
+    }
+
+    .login-decor-leaf-tl {
+        width: 148px;
+    }
+
+    .login-decor-ice-bl {
+        width: 145px;
+        bottom: 48px;
+    }
+
+    .login-decor-ice-br {
+        width: 170px;
+        bottom: 8px;
+    }
+
+    .auth-header {
+        margin-top: 2px;
+        margin-bottom: 10px;
+    }
+
+    .auth-logo-icon-svg {
+        width: 56px;
+        height: 60px;
+    }
+
+    .auth-brand-name {
+        font-size: 48px;
+    }
+
+    .auth-stage-container {
+        max-width: 1200px;
+        padding-bottom: 24px;
+    }
+
+    .auth-drinks-panel {
+        width: 540px;
+        height: 525px;
+        margin-right: -40px;
+    }
+
+    .auth-card {
+        width: 560px;
+        padding: 34px 44px 32px;
+        border-radius: 38px;
+    }
+
+    .auth-card-register {
+        padding: 26px 42px 24px;
+    }
+
+    .auth-card-head {
+        margin-bottom: 22px;
+        min-height: 54px;
+        padding-right: 88px;
+        padding-left: 24px;
+    }
+
+    .auth-card-register .auth-card-head {
+        margin-bottom: 16px;
+    }
+
+    .title-iniciar {
+        font-size: 42px;
+    }
+
+    .title-sesion {
+        font-size: 44px;
+    }
+
+    .auth-title-leaf {
+        width: 30px;
+        height: 30px;
+    }
+
+    .auth-home-btn {
+        width: 76px;
+        height: 54px;
+    }
+
+    .auth-home-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .auth-form {
+        gap: 13px;
+    }
+
+    .auth-form-register {
+        gap: 10px;
+    }
+
+    .auth-input {
+        height: 50px;
+        font-size: 15px;
+        padding: 0 48px 0 54px;
+    }
+
+    .auth-card-register .auth-input {
+        height: 45px;
+        font-size: 14.5px;
+    }
+
+    .auth-input::placeholder {
+        font-size: 14.5px;
+    }
+
+    .auth-input-icon {
+        left: 20px;
+        width: 19px;
+        height: 19px;
+    }
+
+    .auth-options-row {
+        font-size: 13.5px;
+    }
+
+    .auth-checkbox {
+        width: 19px;
+        height: 19px;
+    }
+
+    .auth-checkbox:checked::after {
+        left: 6px;
+        top: 2px;
+        width: 4px;
+        height: 9px;
+    }
+
+    .btn-auth-submit {
+        height: 54px;
+        font-size: 17.5px;
+    }
+
+    .auth-card-register .btn-auth-submit {
+        height: 48px;
+        font-size: 16.5px;
+    }
+
+    .btn-google-auth {
+        height: 50px;
+        font-size: 15.5px;
+    }
+
+    .auth-switch-prompt {
+        font-size: 14.5px;
+    }
+}
+
+/* Ajuste extra compacto para pantallas 1366x768 (cero scroll en Login y Registro) */
+@media (max-height: 790px) and (min-width: 861px) {
+    .auth-body {
+        padding: 8px 20px 0;
+    }
+
+    .auth-top-waves-svg {
+        height: 82px;
+    }
+
+    .auth-bottom-waves-svg {
+        height: 68px;
+    }
+
+    .login-decor-leaf-tl {
+        width: 122px;
+    }
+
+    .login-decor-ice-bl {
+        width: 122px;
+        bottom: 36px;
+    }
+
+    .login-decor-ice-br {
+        width: 145px;
+        bottom: 4px;
+    }
+
+    .auth-header {
+        margin-bottom: 6px;
+    }
+
+    .auth-logo-icon-svg {
+        width: 46px;
+        height: 50px;
+    }
+
+    .auth-brand-name {
+        font-size: 40px;
+    }
+
+    .auth-stage-container {
+        max-width: 1080px;
+        padding-bottom: 18px;
+    }
+
+    .auth-drinks-panel {
+        width: 460px;
+        height: 455px;
+        margin-right: -34px;
+    }
+
+    .auth-card {
+        width: 510px;
+        padding: 26px 38px 24px;
+        border-radius: 34px;
+    }
+
+    .auth-card-register {
+        padding: 20px 36px 20px;
+    }
+
+    .auth-card-head {
+        margin-bottom: 16px;
+        min-height: 46px;
+        padding-right: 76px;
+        padding-left: 16px;
+    }
+
+    .auth-card-register .auth-card-head {
+        margin-bottom: 12px;
+    }
+
+    .title-iniciar {
+        font-size: 36px;
+    }
+
+    .title-sesion {
+        font-size: 38px;
+    }
+
+    .auth-title-leaf {
+        width: 26px;
+        height: 26px;
+    }
+
+    .auth-home-btn {
+        width: 68px;
+        height: 46px;
+    }
+
+    .auth-home-btn svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .auth-form {
+        gap: 10px;
+    }
+
+    .auth-form-register {
+        gap: 8px;
+    }
+
+    .auth-input {
+        height: 44px;
+        font-size: 14px;
+    }
+
+    .auth-card-register .auth-input {
+        height: 40px;
+        font-size: 13.5px;
+    }
+
+    .btn-auth-submit {
+        height: 46px;
+        font-size: 16px;
+    }
+
+    .auth-card-register .btn-auth-submit {
+        height: 44px;
+        font-size: 15.5px;
+    }
+
+    .btn-google-auth {
+        height: 44px;
+        font-size: 14.5px;
+    }
+
+    .auth-divider {
+        margin: 2px 0;
+    }
+
+    .auth-switch-prompt {
+        font-size: 13.5px;
+        margin-top: 2px;
+    }
+}
+
+/* ─── Responsive Tablet y Celular (390px: sodas arriba ~220px, formulario abajo sin scroll horizontal) ─── */
+@media (max-width: 1080px) and (min-width: 861px) {
+    .auth-drinks-panel {
+        width: 420px;
+        height: 420px;
+        margin-right: -28px;
+    }
+
+    .auth-card {
+        width: 480px;
+        padding: 32px 34px;
+    }
+}
+
+@media (max-width: 860px) {
+    .auth-body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 20px 16px 68px;
+    }
+
+    .auth-top-waves-svg {
+        height: 76px;
+    }
+
+    .auth-bottom-waves-svg {
+        height: 62px;
+    }
+
+    .login-decor-leaf-tl {
+        width: 100px;
+    }
+
+    .login-decor-ice-bl {
+        width: 96px;
+        bottom: 24px;
+    }
+
+    .login-decor-ice-br {
+        width: 112px;
+        bottom: 4px;
+    }
+
+    .auth-header {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .auth-logo-icon-svg {
+        width: 48px;
+        height: 52px;
+    }
+
+    .auth-brand-name {
+        font-size: 38px;
+    }
+
+    .auth-stage-container {
+        flex-direction: column;
+        align-items: center;
+        margin: 0 auto;
+        padding-bottom: 0;
+    }
+
+    .auth-drinks-panel {
+        width: 245px;
+        max-width: 78%;
+        height: 225px;
+        margin-right: 0;
+        margin-bottom: -14px;
+    }
+
+    .login-drinks-full-img {
+        -webkit-mask-image:
+            linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%),
+            linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+        mask-image:
+            linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%),
+            linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+    }
+
+    .auth-card,
+    .auth-card-register {
+        width: 100%;
+        max-width: 460px;
+        padding: 28px 22px 26px;
+        border-radius: 30px;
+    }
+
+    .auth-card-head {
+        margin-bottom: 20px;
+        min-height: 44px;
+        padding-right: 68px;
+        padding-left: 0;
+        justify-content: flex-start;
+    }
+
+    .title-iniciar {
+        font-size: 32px;
+    }
+
+    .title-sesion {
+        font-size: 34px;
+    }
+
+    .auth-title-leaf {
+        width: 24px;
+        height: 24px;
+    }
+
+    .auth-home-btn {
+        width: 58px;
+        height: 42px;
+    }
+
+    .auth-home-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .auth-form {
+        gap: 12px;
+    }
+
+    .auth-input,
+    .auth-card-register .auth-input {
+        height: 48px;
+        font-size: 14.5px;
+        padding: 0 46px 0 48px;
+    }
+
+    .auth-input-icon {
+        left: 17px;
+        width: 18px;
+        height: 18px;
+    }
+
+    .auth-options-row {
+        font-size: 13px;
+        margin: 2px 2px;
+    }
+
+    .auth-checkbox {
+        width: 18px;
+        height: 18px;
+    }
+
+    .btn-auth-submit,
+    .auth-card-register .btn-auth-submit {
+        height: 50px;
+        font-size: 16px;
+    }
+
+    .btn-google-auth {
+        height: 48px;
+        font-size: 15px;
+    }
+
+    .auth-switch-prompt {
+        font-size: 14px;
+    }
+
+    /* Burbujas reducidas en celular */
+    .auth-bubble-1 { width: 20px; height: 20px; top: 14%; right: 4%; }
+    .auth-bubble-2 { width: 11px; height: 11px; top: 19%; right: 10%; }
+    .auth-bubble-3 { width: 16px; height: 16px; top: 44%; right: 3%; }
+    .auth-bubble-5 { width: 18px; height: 18px; top: 36%; left: 3%; }
+    .auth-bubble-4,
+    .auth-bubble-6,
+    .auth-bubble-7,
+    .auth-bubble-8 { display: none; }
+}
+
+/* ─── Celular: login y registro ordenados ─── */
+.auth-drinks-panel picture {
+    display: contents;
+}
+
+@media (max-width: 860px) {
+    /* Sodas sin fondo (banner-sodas.png): sin recuadro ni máscara */
+    .auth-drinks-panel {
+        width: 320px;
+        max-width: 92%;
+        height: auto;
+        margin-bottom: -6px;
+    }
+    .login-drinks-full-img {
+        width: 100%;
+        height: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-body {
+        padding: 14px 12px 60px;
+    }
+
+    /* Logo arriba y nombre centrado debajo, en una sola línea */
+    .auth-header {
+        margin-top: 4px;
+        margin-bottom: 4px;
+        position: relative;
+        z-index: 6;
+    }
+    .auth-brand-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+    }
+    .auth-logo-icon-svg {
+        width: 54px;
+        height: 54px;
+    }
+    .auth-brand-name {
+        font-size: 30px;
+        white-space: nowrap;
+        text-align: center;
+    }
+    .login-decor-leaf-tl {
+        width: 70px;
+    }
+
+    .auth-drinks-panel {
+        width: 280px;
+    }
+
+    /* Tarjeta: título y botón de inicio sin chocar */
+    .auth-card,
+    .auth-card-register {
+        padding: 22px 16px 22px;
+        border-radius: 24px;
+    }
+    .auth-card-head {
+        padding-right: 54px;
+        margin-bottom: 16px;
+    }
+    .title-iniciar {
+        font-size: 26px;
+    }
+    .title-sesion {
+        font-size: 27px;
+    }
+    .auth-title-leaf {
+        display: none;
+    }
+    .auth-home-btn {
+        width: 46px;
+        height: 38px;
+    }
+
+    /* "Recordarme" y "¿Olvidaste tu contraseña?" en una línea */
+    .auth-options-row {
+        font-size: 12.5px;
+        gap: 8px;
+    }
+    .auth-options-row a {
+        white-space: nowrap;
+    }
+}

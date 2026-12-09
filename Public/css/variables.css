@@ -1,0 +1,87 @@
+/**
+ * Fancy Italian Soda - Design Tokens & Variables (Theme: Strawberry & Rose Cream)
+ * Paleta refinada: Vino/Burdeos (#7a1238) + Dorado (#c9a24a) + Fondo Rosa Claro (#fbe9f0)
+ */
+:root {
+    /* ─── Paleta de Colores de Marca (Mockups Oficiales) ─── */
+    --color-burgundy: #7a1238;
+    --color-burgundy-dark: #580a26;
+    --color-burgundy-deep: #3d061a;
+    --color-burgundy-hover: #8f1743;
+    --color-burgundy-soft: #f2d7de;
+    --color-burgundy-gradient: linear-gradient(135deg, #7a1238 0%, #580a26 100%);
+    --color-burgundy-shadow: 0 4px 16px rgba(122, 18, 56, 0.28);
+
+    --color-gold: #c9a24a;
+    --color-gold-light: #dfbe6c;
+    --color-gold-dark: #a8812f;
+    --color-gold-butter: #fedb97;
+    --gold-gradient: linear-gradient(135deg, #dfbe6c 0%, #c9a24a 50%, #b38b34 100%);
+    --gold-shadow: 0 4px 14px rgba(201, 162, 74, 0.28);
+
+    --color-pink-bg: #fbe9f0;
+    --color-pink-soft: #fdeef3;
+    --color-pink-card: #ffffff;
+    --color-pink-card-subtle: #fce7ec;
+    --color-pink-border: rgba(240, 210, 218, 0.85);
+
+    /* ─── Variables de Sistema ─── */
+    --bg-body: var(--color-pink-bg);
+    --bg-main: var(--color-pink-bg);
+    --bg-nav: rgba(255, 255, 255, 0.95);
+    --bg-hero: linear-gradient(135deg, #fff2f5 0%, #fde4eb 60%, #fad5df 100%);
+    --bg-section: var(--color-pink-bg);
+    --bg-card: #ffffff;
+    --bg-card-subtle: #fff5f7;
+    --bg-card-hover: #ffffff;
+    --bg-card-active: #fffaf0;
+
+    /* Sidebar Burgundy Gradient */
+    --bg-sidebar: linear-gradient(180deg, #7a1238 0%, #580a26 60%, #3d061a 100%);
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+
+    /* Borders & Glows */
+    --border-card: var(--color-pink-border);
+    --border-subtle: rgba(240, 210, 218, 0.7);
+    --border-subtle-hover: rgba(216, 150, 166, 0.9);
+    --border-active-cyan: var(--color-gold);
+    --glow-active: 0 0 16px rgba(201, 162, 74, 0.35);
+
+    /* Gold Brand Colors */
+    --gold-primary: var(--color-gold);
+
+    /* Burgundy Palette */
+    --burgundy-primary: var(--color-burgundy);
+    --burgundy-dark: var(--color-burgundy-dark);
+    --burgundy-light: #8e2842;
+    --burgundy-pill: var(--color-burgundy);
+
+    /* Typography Colors */
+    --text-dark: #2b0b14;
+    --text-title: #2b0b14;
+    --text-body: #421622;
+    --text-muted: #734853;
+    --text-light: #946873;
+    --text-white: #ffffff;
+    --text-on-sidebar: rgba(255, 240, 245, 0.88);
+
+    /* Pastel Category Colors (Mockup Oficial) */
+    --cat-clasicas-bg: #fce7ec;
+    --cat-clasicas-color: #7a1238;
+    --cat-frutales-bg: #eef9ee;
+    --cat-frutales-color: #1b8338;
+    --cat-tropicales-bg: #fef8e7;
+    --cat-tropicales-color: #b58105;
+    --cat-especiales-bg: #f3eefb;
+    --cat-especiales-color: #6b21a8;
+    --cat-personaliza-bg: #faeae6;
+    --cat-personaliza-color: #b94723;
+
+    /* Typography */
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}

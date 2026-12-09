@@ -1,0 +1,555 @@
+/**
+ * Fancy Italian Soda - Estilos Modularizados para Catálogo (catalogo.css)
+ * Tema Fresa & Borgoña (Rosa Pastel, Crema, Borgoña Profundo y Oro)
+ */
+
+/* ─── 1. Encabezado Superior ─── */
+.cat-topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.cat-header-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #6a192f;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(106, 25, 47, 0.25);
+}
+
+.cat-header-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+.cat-page-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #7a1238;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.cat-page-subtitle {
+    font-size: 13.5px;
+    color: #734853;
+    margin: 4px 0 0 0;
+}
+
+/* ─── 2. Barra de Navegación Secundaria (Pills + Botón Nuevo Producto) ─── */
+.cat-subnav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 20px 0 18px 0;
+    flex-wrap: wrap;
+}
+
+.cat-subnav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cat-subnav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1.5px solid rgba(240, 210, 218, 0.85);
+    background: #ffffff;
+    color: #4a1825;
+    box-shadow: 0 2px 8px rgba(100, 20, 40, 0.04);
+}
+
+.cat-subnav-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+.cat-subnav-btn:hover {
+    border-color: #d896a6;
+    color: #741d34;
+}
+
+.cat-subnav-btn.is-active {
+    background: linear-gradient(135deg, #fde3a7 0%, #f9ce74 100%);
+    color: #360c16;
+    border-color: #f5cf6d;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(220, 160, 60, 0.3);
+}
+
+.cat-subnav-btn.is-active svg {
+    stroke: #360c16;
+}
+
+/* Botón Nuevo Producto (+) */
+.btn-new-product {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #fde3a7 0%, #f9ce74 100%);
+    color: #360c16;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(220, 160, 60, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-new-product:hover {
+    background: #ffd875;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(220, 160, 60, 0.45);
+}
+
+.btn-new-product svg {
+    width: 16px;
+    height: 16px;
+    stroke: #360c16;
+    stroke-width: 2.5;
+}
+
+/* ─── 3. Barra de Búsqueda y Filtros Dropdown ─── */
+.cat-filters-bar {
+    display: grid;
+    grid-template-columns: 1fr 240px 240px;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.cat-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1.5px solid rgba(240, 210, 218, 0.85);
+    border-radius: 12px;
+    padding: 9px 16px;
+    box-shadow: 0 2px 8px rgba(100, 20, 40, 0.04);
+}
+
+.cat-search-box svg {
+    width: 17px;
+    height: 17px;
+    color: #734853;
+    flex-shrink: 0;
+}
+
+.cat-search-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #2b0b14;
+    font-size: 13.5px;
+}
+
+.cat-search-input::placeholder {
+    color: #946873;
+}
+
+.cat-dropdown-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1.5px solid rgba(240, 210, 218, 0.85);
+    border-radius: 12px;
+    padding: 8px 14px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(100, 20, 40, 0.04);
+}
+
+.cat-dropdown-box svg {
+    width: 16px;
+    height: 16px;
+    color: #734853;
+    flex-shrink: 0;
+}
+
+.cat-select {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #2b0b14;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    appearance: none;
+}
+
+.cat-select option {
+    background: #ffffff;
+    color: #2b0b14;
+}
+
+.cat-dropdown-chevron {
+    pointer-events: none;
+    position: absolute;
+    right: 14px;
+    width: 14px;
+    height: 14px;
+    color: #734853;
+}
+
+/* ─── 4. Estructura Principal del Catálogo (Sidebar + Grid) ─── */
+.cat-workspace-grid {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* ─── 5. Sidebar de Categorías (Izquierda) ─── */
+.cat-category-sidebar {
+    background: #ffffff;
+    border: 1.5px solid rgba(242, 215, 222, 0.85);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 6px 20px rgba(140, 40, 65, 0.06);
+}
+
+.cat-sidebar-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2b0b14;
+    margin: 0 0 14px 0;
+    letter-spacing: 0.2px;
+}
+
+.cat-sidebar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cat-sidebar-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #4a1825;
+    width: 100%;
+    text-align: left;
+}
+
+.cat-sidebar-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cat-sidebar-item-left svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+.cat-sidebar-count {
+    font-size: 12px;
+    color: #734853;
+    font-weight: 600;
+}
+
+.cat-sidebar-item:hover {
+    background: #fff5f7;
+    color: #741d34;
+}
+
+.cat-sidebar-item.is-active {
+    background: linear-gradient(135deg, #fde3a7 0%, #f9ce74 100%);
+    color: #360c16;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(220, 160, 60, 0.28);
+}
+
+.cat-sidebar-item.is-active .cat-sidebar-count {
+    color: #360c16;
+    font-weight: 800;
+}
+
+.cat-sidebar-item.is-active svg {
+    stroke: #360c16;
+}
+
+/* ─── 6. Grid de Productos (Derecha) ─── */
+.cat-products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.cat-product-card {
+    position: relative;
+    background: #ffffff;
+    border: 1.5px solid rgba(242, 215, 222, 0.85);
+    border-radius: 22px;
+    padding: 16px 16px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 16px rgba(140, 40, 65, 0.05);
+}
+
+.cat-product-card:hover {
+    transform: translateY(-3px);
+    border-color: #d896a6;
+    box-shadow: 0 8px 24px rgba(140, 40, 65, 0.1);
+}
+
+/* Badge de Categoría en la esquina superior derecha */
+.cat-badge-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    letter-spacing: 0.2px;
+    text-transform: capitalize;
+    z-index: 2;
+}
+
+.cat-badge-tag.tag-clasica {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.cat-badge-tag.tag-tropical {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fed7aa;
+}
+
+.cat-badge-tag.tag-frutal {
+    background: #ffe4e6;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+}
+
+.cat-badge-tag.tag-especial {
+    background: #f3e8ff;
+    color: #7e22ce;
+    border: 1px solid #e9d5ff;
+}
+
+/* Contenedor de la Imagen */
+/* Imagen grande, sin marco: las fotos tienen fondo blanco y se funden con la tarjeta */
+.cat-thumb-wrap {
+    width: 100%;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Deja espacio para la etiqueta de categoría (Frutal, Clásica…) y que no toque la foto */
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+
+.cat-thumb-img {
+    max-width: 100%;
+    max-height: 140px;
+    object-fit: contain;
+    mix-blend-mode: multiply; /* el blanco de la foto desaparece sobre la tarjeta */
+    transition: transform 0.25s ease;
+}
+
+.cat-product-card:hover .cat-thumb-img {
+    transform: scale(1.05);
+}
+
+/* Título y Precio */
+.cat-card-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #2b0b14;
+    text-align: center;
+    margin: 4px 0 4px 0;
+    line-height: 1.25;
+}
+
+.cat-card-price {
+    font-size: 19px;
+    font-weight: 800;
+    color: #1f070e;
+    text-align: center;
+    margin: 2px 0 6px 0;
+}
+
+/* Badge de Estado: Disponible */
+.cat-status-badge {
+    display: table;
+    margin: 2px auto 10px auto;
+    padding: 4px 13px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #d4f7dc;
+    color: #167a32;
+    border: 1px solid #b6edc2;
+}
+
+.cat-status-badge.status-inactivo {
+    background: #fee2e2;
+    color: #b91c1c;
+    border-color: #fca5a5;
+}
+
+/* Fila de Acciones (Ver / Editar / Eliminar) */
+.cat-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+    border-top: 1px solid #f6dbe2;
+    padding-top: 12px;
+}
+
+.btn-card-action {
+    width: 42px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    padding: 0;
+}
+
+.btn-card-action svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+}
+
+/* Botón Ver (Ojo) */
+.btn-action-view {
+    background: #fff5f7;
+    color: #741d34;
+    border-color: #f6dbe2;
+}
+
+.btn-action-view:hover {
+    background: #fceef2;
+    color: #480d1c;
+}
+
+/* Botón Editar (Lápiz) */
+.btn-action-edit {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #fde68a;
+}
+
+.btn-action-edit:hover {
+    background: #fde68a;
+    color: #92400e;
+}
+
+/* Botón Eliminar (Papelera) */
+.btn-action-delete {
+    background: #ffe4e6;
+    color: #be123c;
+    border-color: #fecdd3;
+}
+
+.btn-action-delete:hover {
+    background: #fecdd3;
+    color: #9f1239;
+}
+
+/* ─── 7. Responsive Breakpoints ─── */
+@media (max-width: 1100px) {
+    .cat-filters-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+    .cat-products-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .cat-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+    .cat-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .cat-filters-bar {
+        grid-template-columns: 1fr;
+    }
+    .cat-products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Additional Responsive for 390px ─── */
+@media (max-width: 390px) {
+    .cat-filters-bar {
+        grid-template-columns: 1fr;
+    }
+    .cat-products-grid {
+        grid-template-columns: 1fr;
+    }
+    .cat-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+    .cat-category-sidebar {
+        padding: 12px;
+    }
+    .cat-subnav-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .cat-subnav-left {
+        overflow-x: auto;
+        padding-bottom: 4px;
+    }
+    .cat-subnav-btn {
+        white-space: nowrap;
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+}

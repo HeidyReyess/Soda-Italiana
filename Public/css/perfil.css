@@ -1,0 +1,578 @@
+/* ══════════ Fancy Italian Soda — Mi Perfil ══════════ */
+:root {
+    --pf-burgundy: #7a1238;
+    --pf-burgundy-dark: #4f0a24;
+    --pf-gold: #c9a14a;
+    --pf-gold-light: #f6e3b0;
+    --pf-pink: #fbe4ec;
+    --pf-pink-border: #f3d3de;
+    --pf-text: #2b0b14;
+    --pf-muted: #6b4a55;
+}
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ─── Encabezado ─── */
+.perfil-heading-row { display: flex; align-items: center; gap: 14px; }
+.perfil-heading-icon { width: 38px; height: 38px; color: var(--pf-burgundy); flex-shrink: 0; }
+.perfil-title {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--pf-burgundy);
+    line-height: 1.1;
+}
+.perfil-subtitle { margin: 6px 0 0; font-size: 16px; color: var(--pf-muted); }
+
+/* ─── Mensaje flotante ─── */
+.perfil-toast {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    z-index: 500;
+    max-width: 380px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: #ecfdf3;
+    border: 1px solid #a7e3bd;
+    color: #14622f;
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(43, 11, 20, 0.15);
+}
+.perfil-toast.is-error { background: #fff1f2; border-color: #fecdd3; color: #b4182f; }
+
+/* ─── Portada ─── */
+.perfil-cover-card {
+    background: #ffffff;
+    border: 1.5px solid var(--pf-pink-border);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(122, 18, 56, 0.08);
+}
+
+.perfil-banner {
+    position: relative;
+    height: 245px;
+    background:
+        radial-gradient(ellipse 60% 90% at 25% 30%, rgba(176, 59, 107, 0.55) 0%, rgba(122, 18, 56, 0) 70%),
+        linear-gradient(110deg, #5b0b29 0%, #7a1238 45%, #a8476f 100%);
+    overflow: hidden;
+}
+
+.perfil-banner-brand {
+    position: absolute;
+    left: 9%;
+    top: 9%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.perfil-banner-cup { width: 56px; height: 56px; }
+.perfil-banner-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 52px;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    white-space: nowrap;
+}
+
+.perfil-banner-swoosh {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.perfil-banner-sodas {
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    height: 112%;
+    width: auto;
+    max-width: 62%;
+    object-fit: cover;
+    object-position: center bottom;
+    z-index: 1;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 100%);
+}
+
+/* ─── Identidad (avatar + nombre) ─── */
+.perfil-identity {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 18px 28px 26px 252px;
+    min-height: 150px;
+    z-index: 4;
+}
+
+.perfil-avatar-wrap {
+    position: absolute;
+    left: 28px;
+    top: -82px;
+    width: 200px;
+    height: 200px;
+    z-index: 6; /* por encima del banner y de la curva dorada */
+}
+.perfil-avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 7px solid #ffffff;
+    box-shadow: 0 12px 30px rgba(43, 11, 20, 0.22);
+    overflow: hidden;
+    background: linear-gradient(140deg, #f6c7d6 0%, #b03b6b 55%, #7a1238 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.perfil-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.perfil-avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+.perfil-avatar-btn {
+    position: absolute;
+    right: 8px;
+    bottom: 10px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid var(--pf-pink-border);
+    color: var(--pf-burgundy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(43, 11, 20, 0.16);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.perfil-avatar-btn:hover, .perfil-avatar-btn:focus-within { background: var(--pf-burgundy); color: #ffffff; }
+.perfil-avatar-btn svg { width: 22px; height: 22px; }
+
+.perfil-identity-info { flex: 1; min-width: 0; }
+.perfil-name {
+    margin: 0 0 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--pf-burgundy);
+    line-height: 1.15;
+}
+.perfil-level-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background: var(--pf-gold-light);
+    color: #6b4a07;
+    font-weight: 700;
+    font-size: 15px;
+}
+.perfil-level-pill svg { width: 17px; height: 17px; }
+
+.perfil-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 46px;
+    margin-top: 16px;
+    font-size: 17px;
+    color: var(--pf-text);
+}
+.perfil-contact > span { display: inline-flex; align-items: center; gap: 10px; }
+.perfil-contact svg { width: 22px; height: 22px; color: var(--pf-burgundy); flex-shrink: 0; }
+
+.perfil-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--pf-pink-border);
+    background: #ffffff;
+    color: var(--pf-text);
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(122, 18, 56, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    white-space: nowrap;
+}
+.perfil-edit-btn svg { width: 20px; height: 20px; color: var(--pf-burgundy); }
+.perfil-edit-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(122, 18, 56, 0.16); }
+
+/* ─── Tarjetas inferiores ─── */
+.perfil-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+.perfil-side { display: flex; flex-direction: column; gap: 22px; }
+
+.perfil-card {
+    background: #ffffff;
+    border: 1.5px solid var(--pf-pink-border);
+    border-radius: 26px;
+    padding: 24px 26px;
+    box-shadow: 0 8px 24px rgba(122, 18, 56, 0.06);
+}
+.perfil-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.perfil-card-head h3 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--pf-burgundy);
+}
+.perfil-card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--pf-pink);
+    color: var(--pf-burgundy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.perfil-card-icon svg { width: 24px; height: 24px; }
+
+.perfil-info-list { list-style: none; margin: 0; padding: 0; }
+.perfil-info-list li {
+    display: grid;
+    grid-template-columns: 46px minmax(150px, 0.8fr) 1.2fr;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 4px;
+    border-bottom: 1px solid #f4e1e8;
+    font-size: 17px;
+}
+.perfil-info-list li:last-child { border-bottom: none; }
+.perfil-info-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--pf-pink);
+    color: var(--pf-burgundy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.perfil-info-icon svg { width: 22px; height: 22px; }
+.perfil-info-label { font-weight: 700; color: var(--pf-text); }
+.perfil-info-value { color: var(--pf-text); overflow-wrap: anywhere; }
+
+/* Mi Nivel */
+.perfil-level-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.perfil-level-card .perfil-card-head { margin-bottom: 10px; }
+.perfil-level-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--pf-gold-light);
+    color: #6b4a07;
+    font-weight: 700;
+    font-size: 15px;
+}
+.perfil-level-desc { margin: 12px 0 0; color: var(--pf-muted); font-size: 16px; line-height: 1.5; }
+.perfil-level-desc strong { color: var(--pf-burgundy); }
+
+.perfil-ring { position: relative; width: 150px; height: 150px; flex-shrink: 0; }
+.perfil-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.perfil-ring-track { fill: none; stroke: #f5ead2; stroke-width: 9; }
+.perfil-ring-bar { fill: none; stroke: var(--pf-gold); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+.perfil-ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.perfil-ring-center svg { width: 26px; height: 26px; color: var(--pf-gold); transform: none; }
+.perfil-ring-center strong { font-size: 24px; font-weight: 800; color: var(--pf-burgundy); line-height: 1.2; }
+.perfil-ring-center small { font-size: 13px; color: var(--pf-muted); }
+
+/* Configuración */
+.perfil-setting {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 46px 1fr 24px;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 4px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #f4e1e8;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--pf-text);
+    text-align: left;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: background 0.18s ease;
+}
+.perfil-setting:last-child { border-bottom: none; }
+.perfil-setting:hover, .perfil-setting:focus-visible { background: #fdf3f6; }
+.perfil-chevron { width: 22px; height: 22px; color: var(--pf-burgundy); }
+
+/* ─── Modales ─── */
+.perfil-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: rgba(43, 11, 20, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.perfil-modal[hidden] { display: none; }
+.perfil-modal-card {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 28px 28px 24px;
+    box-shadow: 0 24px 60px rgba(43, 11, 20, 0.3);
+}
+.perfil-modal-card h3 {
+    margin: 0 0 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--pf-burgundy);
+}
+.perfil-modal-card form { display: flex; flex-direction: column; gap: 14px; }
+.perfil-modal-card label:not(.perfil-switch) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--pf-text);
+}
+.perfil-modal-card input[type="text"],
+.perfil-modal-card input[type="tel"],
+.perfil-modal-card input[type="email"],
+.perfil-modal-card input[type="password"] {
+    height: 48px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--pf-pink-border);
+    font: inherit;
+    font-size: 15px;
+    color: var(--pf-text);
+    background: #ffffff;
+}
+.perfil-modal-card input:focus { outline: none; border-color: var(--pf-burgundy); box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.12); }
+.perfil-modal-card input:disabled { background: #faf4f6; color: var(--pf-muted); }
+
+.perfil-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 4px;
+    border-bottom: 1px solid #f4e1e8;
+    cursor: pointer;
+}
+.perfil-switch span { display: flex; flex-direction: column; gap: 2px; }
+.perfil-switch strong { color: var(--pf-text); font-size: 15px; }
+.perfil-switch small { color: var(--pf-muted); font-size: 13px; }
+.perfil-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.perfil-switch i {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: #e8d3da;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+.perfil-switch i::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+.perfil-switch input:checked + i { background: var(--pf-burgundy); }
+.perfil-switch input:checked + i::after { transform: translateX(20px); }
+.perfil-switch input:focus-visible + i { box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.25); }
+
+.perfil-form-msg { margin: 0; min-height: 18px; font-size: 14px; color: var(--pf-muted); }
+.perfil-form-msg.is-error { color: #b4182f; font-weight: 600; }
+
+.perfil-modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.perfil-btn-ghost, .perfil-btn-primary {
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.perfil-btn-ghost { background: #ffffff; border: 1.5px solid var(--pf-pink-border); color: var(--pf-text); }
+.perfil-btn-primary { background: linear-gradient(135deg, #8d1a44, var(--pf-burgundy)); border: none; color: #ffffff; box-shadow: 0 8px 18px rgba(122, 18, 56, 0.25); }
+.perfil-btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+/* ─── Responsive ─── */
+@media (max-height: 900px) {
+    .perfil-banner { height: 205px; }
+    .perfil-banner-name { font-size: 44px; }
+    .perfil-avatar-wrap, .perfil-avatar { width: 170px; height: 170px; }
+    .perfil-avatar-wrap { top: -70px; }
+    .perfil-banner-brand { top: 7%; }
+    .perfil-banner-cup { width: 46px; height: 46px; }
+    .perfil-identity { padding-left: 220px; min-height: 120px; }
+    .perfil-avatar-initials { font-size: 60px; }
+}
+
+@media (max-width: 1200px) {
+    .perfil-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+    .perfil-banner-name { font-size: 36px; }
+    .perfil-banner-sodas { max-width: 70%; opacity: 0.85; }
+    .perfil-identity {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 100px 20px 24px;
+    }
+    .perfil-avatar-wrap { left: 50%; transform: translateX(-50%); top: -80px; }
+    .perfil-avatar-wrap, .perfil-avatar { width: 160px; height: 160px; }
+    .perfil-contact { justify-content: center; }
+}
+
+@media (max-width: 600px) {
+    .perfil-title { font-size: 30px; }
+    .perfil-banner { height: 170px; }
+    .perfil-banner-brand { left: 50%; top: 14%; transform: translateX(-50%); }
+    .perfil-banner-name { font-size: 30px; }
+    .perfil-banner-cup { width: 40px; height: 40px; }
+    .perfil-banner-sodas { max-width: 100%; opacity: 0.35; }
+    .perfil-name { font-size: 26px; }
+    .perfil-contact { flex-direction: column; gap: 10px; font-size: 15px; }
+    .perfil-card { padding: 20px 16px; }
+    .perfil-info-list li { grid-template-columns: 40px 1fr; font-size: 15px; }
+    .perfil-info-list .perfil-info-value { grid-column: 2; }
+    .perfil-level-card { flex-direction: column; text-align: center; }
+    .perfil-level-card .perfil-card-head { justify-content: center; }
+    .perfil-toast { left: 16px; right: 16px; bottom: 16px; }
+}
+
+/* ─── Banner del perfil: logo nuevo, "Soda" dorado y sodas sin fondo (como el admin) ─── */
+.perfil-banner-cup {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(255, 243, 224, 0.45));
+}
+
+.perfil-banner-name {
+    font-size: 46px;
+}
+
+.perfil-banner-soda {
+    color: #e3c575;
+}
+
+.perfil-banner-sodas {
+    top: auto;
+    bottom: 0;
+    right: 16px;
+    height: auto;
+    max-height: calc(100% - 10px);
+    max-width: 52%;
+    object-fit: contain;
+    object-position: right bottom;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+@media (max-width: 1360px) {
+    .perfil-banner-name { font-size: 40px; }
+    .perfil-banner-cup { width: 56px; height: 56px; }
+}
+
+/* Sodas del perfil más anchas: ocupan el 46% del banner (se recorta solo un poco arriba) */
+.perfil-banner-sodas {
+    top: 0;
+    bottom: 0;
+    right: 10px;
+    height: 100%;
+    max-height: none;
+    width: 46%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center 80%;
+}
+
+@media (max-width: 1360px) {
+    .perfil-banner { height: 230px; }
+}
+
+/* Curva dorada: pasa POR DETRÁS de las bebidas y se vuelve transparente hacia la derecha */
+.perfil-banner-sodas {
+    z-index: 3;
+}
+
+.perfil-banner-swoosh {
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 42%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.18) 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 42%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+/* ─── Celular: banner del perfil (nombre completo visible, sodas detrás y suaves) ─── */
+@media (max-width: 600px) {
+    .perfil-banner { height: 170px; }
+    .perfil-banner-brand {
+        left: 50%;
+        top: 12px;
+        transform: translateX(-50%);
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+    .perfil-banner-cup { width: 40px; height: 40px; }
+    .perfil-banner-name {
+        font-size: 26px;
+        white-space: nowrap;
+    }
+    .perfil-banner-sodas {
+        width: 75%;
+        right: 0;
+        opacity: 0.45;
+    }
+}
+
+@media (max-width: 360px) {
+    .perfil-banner-name { font-size: 23px; }
+}

@@ -1,0 +1,198 @@
+/**
+ * Fancy Italian Soda - Categories Section Styles (Fiel al Mockup Oficial)
+ * 5 tarjetas pastel (Rosa, Verde, Amarillo, Lila, Durazno)
+ * Altura ~85px, círculo ícono ~60px, texto ~18px en burdeos oscuro
+ */
+
+.categories-section {
+    padding: 36px 44px 20px;
+    background-color: var(--color-pink-bg);
+}
+
+/* ─── Encabezado de Sección ─── */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-burgundy);
+    letter-spacing: -0.2px;
+    margin: 0;
+}
+
+.section-title .section-icon-svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--color-burgundy);
+    stroke-width: 2.2;
+    fill: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-link {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-burgundy);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all var(--transition-fast);
+}
+
+.section-link:hover {
+    color: var(--color-burgundy-hover);
+    transform: translateX(3px);
+}
+
+/* ─── Grid de 5 Tarjetas Pastel ─── */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.category-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    min-height: 85px;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(122, 18, 56, 0.05);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+
+.category-card:hover {
+    transform: translateY(-2.5px);
+    box-shadow: 0 8px 22px rgba(122, 18, 56, 0.1);
+    filter: brightness(0.98);
+}
+
+/* 1. Clásicas: Rosa Pastel */
+.category-card.cat-card-clasicas {
+    background-color: #fde8ed;
+    border-color: #f9cacf;
+}
+.category-card.cat-card-clasicas .category-circle-icon {
+    background-color: #f7bfce;
+    color: #7a1238;
+}
+
+/* 2. Frutales: Verde Pastel */
+.category-card.cat-card-frutales {
+    background-color: #edf8ee;
+    border-color: #cce9cf;
+}
+.category-card.cat-card-frutales .category-circle-icon {
+    background-color: #c8eccb;
+    color: #1b8338;
+}
+
+/* 3. Tropicales: Amarillo Pastel */
+.category-card.cat-card-tropicales {
+    background-color: #fef8e5;
+    border-color: #fce8ad;
+}
+.category-card.cat-card-tropicales .category-circle-icon {
+    background-color: #fde5a1;
+    color: #b58105;
+}
+
+/* 4. Especiales: Lila Pastel */
+.category-card.cat-card-especiales {
+    background-color: #f3ecfb;
+    border-color: #e2d1f7;
+}
+.category-card.cat-card-especiales .category-circle-icon {
+    background-color: #ddc7f7;
+    color: #6b21a8;
+}
+
+/* 5. Personaliza tu Soda: Durazno Pastel */
+.category-card.cat-card-personaliza {
+    background-color: #faeae6;
+    border-color: #f5cdc3;
+}
+.category-card.cat-card-personaliza .category-circle-icon {
+    background-color: #f8c5b8;
+    color: #b94723;
+}
+
+/* Ícono Circular dentro de la tarjeta (~60px) */
+.category-circle-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast);
+}
+
+.category-card:hover .category-circle-icon {
+    transform: scale(1.06);
+}
+
+.category-circle-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+/* Nombre de la Categoría (~18px en burdeos oscuro) */
+.category-name {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+    color: #2b0b14 !important;
+}
+
+/* ─── Responsive Categorías ─── */
+@media (max-width: 1200px) {
+    .category-name {
+        font-size: 16px;
+    }
+    .category-circle-icon {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .categories-section {
+        padding: 24px 20px 14px;
+    }
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-grid {
+        grid-template-columns: 1fr;
+    }
+}

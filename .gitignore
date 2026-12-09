@@ -1,0 +1,16 @@
+# ─── Archivos con contraseñas: NUNCA subir a GitHub ───
+# Datos reales de la base de datos de InfinityFree (usar Config/database.prod.example.php como guía)
+Config/database.prod.php
+# Cuenta de Gmail para enviar correos (usar Config/correo.example.php como guía)
+Config/correo.php
+# Conexión FTP de VS Code (StackerFTP) con la contraseña del hosting
+.vscode/
+
+# ─── Fotos de perfil que suben los usuarios ───
+Public/img/avatars/*
+!Public/img/avatars/.htaccess
+
+# ─── Archivos del sistema / temporales ───
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,262 @@
+/**
+ * Fancy Italian Soda - Featured Products Section Styles (Fiel al Mockup Oficial)
+ * Tarjetas horizontales en fondo blanco puro
+ * Miniatura completa a la izquierda, nombre a 18px en dos líneas, precio en píldora y botón de carrito grande
+ */
+
+.products-section {
+    padding: 20px 44px 44px;
+    background-color: var(--color-pink-bg);
+}
+
+/* ─── Grid de Productos Destacados ─── */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.product-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 14px 10px;
+    background: #ffffff;
+    border: 1.5px solid rgba(240, 210, 218, 0.85);
+    border-radius: 26px;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 18px rgba(122, 18, 56, 0.04);
+    min-height: 175px;
+    height: auto;
+    box-sizing: border-box;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    border-color: #d896a6;
+    box-shadow: 0 10px 28px rgba(122, 18, 56, 0.09);
+}
+
+/* ─── Botón Corazón Favorito (Esquina Superior Derecha) ─── */
+.btn-card-fav {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: #8c5565;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform var(--transition-fast), color var(--transition-fast);
+    z-index: 5;
+}
+
+.btn-card-fav:hover {
+    transform: scale(1.18);
+    color: #e11d48;
+}
+
+.btn-card-fav.is-favorite {
+    color: #e11d48;
+}
+
+.btn-card-fav svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+.btn-card-fav.is-favorite svg {
+    fill: #e11d48;
+    stroke: #e11d48;
+}
+
+/* ─── Miniatura de la Soda (Ocupa todo el alto izquierdo) ─── */
+.product-thumb-wrap {
+    width: 118px;
+    height: 145px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    overflow: hidden;
+}
+
+.product-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform var(--transition-normal);
+}
+
+.product-card:hover .product-thumb {
+    transform: scale(1.05);
+}
+
+/* ─── Detalles del Producto (Derecha) ─── */
+.product-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: 6px;
+    padding: 4px 4px 4px 0;
+}
+
+/* Nombre en dos líneas: Fancy Italian Soda / Sabor a ~18px en negrita */
+.product-name {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #2b0b14;
+    margin: 0 0 5px 0;
+    padding-right: 24px;
+    letter-spacing: -0.2px;
+}
+
+.product-name .prod-brand {
+    display: block;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #2b0b14;
+}
+
+.product-name .prod-flavor {
+    display: block;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: #2b0b14;
+}
+
+.product-desc {
+    font-size: 12.5px;
+    color: #6b3543;
+    line-height: 1.38;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ─── Fila Inferior: Precio en Píldora + Botón Carrito Burdeos Más Grandes ─── */
+.product-bottom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    gap: 8px;
+}
+
+/* Precio en Píldora Rosada */
+.product-price-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap !important;
+    min-width: 96px;
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: #fff5f7;
+    border: 1.5px solid #f7d7df;
+    color: var(--color-burgundy);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+}
+
+/* Botón Carrito en Burdeos Sólido con ícono blanco */
+.btn-add-cart {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--color-burgundy);
+    color: #ffffff;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(122, 18, 56, 0.28);
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.btn-add-cart:hover {
+    background: var(--color-burgundy-hover);
+    transform: scale(1.06);
+    box-shadow: 0 6px 16px rgba(122, 18, 56, 0.38);
+}
+
+.btn-add-cart svg {
+    width: 18px;
+    height: 18px;
+    stroke: #ffffff;
+    stroke-width: 2.2;
+    fill: none;
+}
+
+/* ─── Responsive Productos ─── */
+@media (max-width: 1600px) {
+    .product-card {
+        gap: 10px;
+        padding: 12px 12px 12px 8px;
+    }
+    .product-thumb-wrap {
+        width: 100px;
+        height: 136px;
+    }
+}
+
+@media (max-width: 1400px) {
+    .products-grid {
+        gap: 14px;
+    }
+    .product-thumb-wrap {
+        width: 88px;
+        height: 126px;
+    }
+    .product-name .prod-brand,
+    .product-name .prod-flavor {
+        font-size: 16px;
+    }
+    .product-desc {
+        font-size: 12px;
+    }
+    .product-price-pill {
+        padding: 5px 12px;
+        font-size: 14px;
+        min-width: 88px;
+    }
+    .btn-add-cart {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 1280px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .products-section {
+        padding: 16px 20px 36px;
+    }
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}

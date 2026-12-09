@@ -1,0 +1,2733 @@
+/**
+ * Fancy Italian Soda - Dashboard Main View Styles (Tema Fresa & Borgoña)
+ * Paleta oficial: Burdeos (#7a1238), Dorado (#c9a14a), Rosado Claro (#fceef2), Blanco
+ * Títulos: Playfair Display | Texto: Inter
+ */
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 26px 34px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    overflow-y: auto;
+}
+
+/* ─── 1. Topbar (Saludo + Buscador Píldora + Acciones) ─── */
+.dashboard-topbar {
+    position: relative;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.topbar-welcome {
+    min-width: 0;
+}
+
+.greeting-title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: #2b0b14;
+    letter-spacing: -0.3px;
+    line-height: 1.18;
+    margin: 0;
+}
+
+.greeting-subtitle {
+    font-size: 13.5px;
+    color: #734853;
+    margin: 3px 0 0 0;
+}
+
+/* Barra de búsqueda en píldora blanca entre saludo y campana */
+.topbar-search-wrap {
+    position: relative;
+    flex: 0 1 320px;
+    min-width: 200px;
+    margin-left: auto;
+}
+
+.topbar-search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    stroke: #8c5565;
+    stroke-width: 2;
+    fill: none;
+    pointer-events: none;
+}
+
+.topbar-search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px 0 42px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(240, 210, 218, 0.92);
+    background: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: #2b0b14;
+    outline: none;
+    box-shadow: 0 2px 10px rgba(122, 18, 56, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.topbar-search-input::placeholder {
+    color: #9c6c7b;
+}
+
+.topbar-search-input:focus {
+    border-color: #7a1238;
+    box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.1);
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.btn-notification {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #7a1238;
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    position: relative;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: 0 4px 12px rgba(122, 18, 56, 0.24);
+}
+
+.btn-notification:hover {
+    background: #8f1743;
+    transform: translateY(-1px);
+}
+
+.btn-notification svg {
+    width: 19px;
+    height: 19px;
+    stroke: #ffffff;
+    stroke-width: 2;
+    fill: none;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 7.5px;
+    height: 7.5px;
+    border-radius: 50%;
+    background: #f5cf6d;
+    box-shadow: 0 0 8px rgba(245, 207, 109, 0.9);
+}
+
+/* ─── Panel Desplegable de Notificaciones (Solo Admin) ─── */
+.notif-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 9999px;
+    background: #f5cf6d;
+    color: #7a1238;
+    border: 2px solid #ffffff;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(122, 18, 56, 0.25);
+    pointer-events: none;
+}
+
+.notif-dropdown-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 372px;
+    max-width: calc(100vw - 24px);
+    max-height: 78vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1.5px solid rgba(240, 210, 218, 0.95);
+    border-radius: 18px;
+    box-shadow: 0 18px 42px rgba(80, 20, 40, 0.18);
+    z-index: 320;
+    display: none;
+    opacity: 1;
+    text-align: left;
+}
+
+.notif-dropdown-panel.show {
+    display: block;
+    opacity: 1;
+}
+
+.notif-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 18px 13px;
+    border-bottom: 1px solid #f6dfe6;
+}
+
+.notif-panel-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: #7a1238;
+}
+
+.notif-panel-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 9999px;
+    background: #fde8ee;
+    color: #7a1238;
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+.notif-panel-count.is-ok {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.notif-panel-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.notif-section {
+    padding: 14px 18px;
+    border-bottom: 1px solid #f7e6ec;
+}
+
+.notif-section:last-child {
+    border-bottom: none;
+}
+
+.notif-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.notif-section-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    color: #5c162d;
+}
+
+.notif-section-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 9999px;
+    background: #fde8ee;
+    color: #7a1238;
+    font-size: 11.5px;
+    font-weight: 800;
+}
+
+.notif-section-pill.is-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.notif-section-pill.is-warn {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.notif-list {
+    list-style: none;
+    margin: 0 0 10px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.notif-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: #2b0b14;
+    line-height: 1.3;
+}
+
+.notif-red-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    flex-shrink: 0;
+}
+
+.notif-item-name {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+    color: #2b0b14;
+}
+
+.notif-item-qty {
+    font-size: 12px;
+    font-weight: 700;
+    color: #b91c1c;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 9999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+}
+
+.notif-msg-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    background: #fff8fa;
+    border: 1px solid #f6dfe6;
+}
+
+.notif-msg-author {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #7a1238;
+}
+
+.notif-msg-preview {
+    font-size: 12px;
+    color: #5b3a44;
+    line-height: 1.35;
+}
+
+.notif-section-desc {
+    margin: 0 0 10px 0;
+    font-size: 13px;
+    color: #4f2b36;
+    line-height: 1.4;
+}
+
+.notif-section-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #7a1238;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.notif-section-link:hover {
+    opacity: 0.85;
+    transform: translateX(2px);
+    text-decoration: underline;
+}
+
+.notif-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.notif-empty-check {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notif-empty-check svg {
+    width: 24px;
+    height: 24px;
+}
+
+.notif-empty-text {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #3f4e45;
+}
+
+@media (max-width: 600px) {
+    .notif-dropdown-panel {
+        position: fixed;
+        top: 68px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+        max-width: calc(100vw - 24px);
+    }
+}
+
+/* User Profile Pill */
+.user-profile-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 6px;
+    background: #ffffff;
+    border: 1.5px solid rgba(240, 210, 218, 0.85);
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: 0 2px 10px rgba(100, 20, 40, 0.05);
+    position: relative;
+}
+
+.user-profile-pill:hover {
+    border-color: #d896a6;
+    box-shadow: 0 4px 14px rgba(100, 20, 40, 0.08);
+}
+
+.user-avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #7a1238;
+    border: 1.5px solid #9b224c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.user-avatar-circle svg {
+    width: 17px;
+    height: 17px;
+    stroke: #ffffff;
+    stroke-width: 2;
+    fill: none;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2b0b14;
+}
+
+.user-role {
+    font-size: 11px;
+    color: #734853;
+}
+
+.user-chevron {
+    color: #734853;
+    margin-left: 2px;
+    display: flex;
+    align-items: center;
+}
+
+.user-chevron svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+}
+
+/* Dropdown de Sesión */
+.user-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background: #ffffff;
+    border: 1.5px solid rgba(240, 210, 218, 0.95);
+    border-radius: 14px;
+    padding: 8px 0;
+    min-width: 215px;
+    box-shadow: 0 14px 36px rgba(80, 20, 40, 0.16);
+    z-index: 300;
+    display: none;
+    opacity: 1;
+}
+
+.user-dropdown-menu.show {
+    display: block;
+    opacity: 1;
+}
+
+.dropdown-header {
+    padding: 10px 16px 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2b0b14;
+}
+
+.dropdown-role {
+    font-size: 11.5px;
+    color: #734853;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background: #f6dbe2;
+    margin: 6px 0;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    font-size: 13px;
+    color: #4a1825;
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background: #fff5f7;
+    color: #7a1238;
+}
+
+.dropdown-item.item-logout {
+    color: #e11d48;
+}
+
+.dropdown-item.item-logout:hover {
+    background: #ffe4e6;
+    color: #be123c;
+}
+
+/* ─── 2. KPI Cards Row (4 Tarjetas con Ícono 56px, Valor 30px y Onda Inferior) ─── */
+.kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1.5px solid rgba(242, 215, 222, 0.88);
+    border-radius: 20px;
+    padding: 18px 20px 26px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 5px 20px rgba(122, 18, 56, 0.05);
+}
+
+.kpi-card:hover {
+    border-color: #d896a6;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(122, 18, 56, 0.09);
+}
+
+.kpi-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+}
+
+.kpi-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff5f7;
+    border: 1px solid #f6dbe2;
+    color: #7a1238;
+}
+
+.kpi-icon-box.kpi-icon-burgundy {
+    background: linear-gradient(135deg, #981b47 0%, #7a1238 100%);
+    border: none;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(122, 18, 56, 0.26);
+}
+
+.kpi-icon-box.kpi-icon-gold {
+    background: linear-gradient(135deg, #e0c06d 0%, #c9a14a 100%);
+    border: none;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(201, 161, 74, 0.3);
+}
+
+.kpi-icon-box svg {
+    width: 26px;
+    height: 26px;
+    stroke: currentColor;
+}
+
+.kpi-data {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.kpi-label {
+    font-size: 13px;
+    color: #734853;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.kpi-value {
+    font-size: 30px;
+    font-weight: 800;
+    color: #2b0b14;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    margin-top: 3px;
+    white-space: nowrap;
+}
+
+.kpi-subnote {
+    font-size: 11px;
+    color: #8c5565;
+    margin-top: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.kpi-badge {
+    position: relative;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.kpi-badge.badge-green {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.kpi-badge.badge-red {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.kpi-badge.badge-neutral {
+    background: #f5eff1;
+    color: #7a525d;
+    border: 1px solid #e7d5dc;
+}
+
+.kpi-badge.badge-red-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e61938;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(230, 25, 56, 0.35);
+}
+
+/* Onda decorativa suave en la base de cada KPI */
+.kpi-wave-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ─── 3. Hero Action Banner ("Sodas Italianas") ─── */
+.dashboard-banner {
+    position: relative;
+    background: linear-gradient(100deg, #fff5f8 0%, #fce8ef 52%, #f7dce6 100%);
+    border: 1.5px solid rgba(242, 210, 220, 0.9);
+    border-radius: 24px;
+    padding: 30px 40px 44px;
+    min-height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(122, 18, 56, 0.06);
+}
+
+.banner-content {
+    max-width: 460px;
+    position: relative;
+    z-index: 4;
+}
+
+.banner-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 10px 0;
+    flex-wrap: wrap;
+}
+
+.title-sodas {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    font-weight: 700;
+    color: #7a1238;
+    letter-spacing: -0.5px;
+    line-height: 1.05;
+}
+
+.title-italianas {
+    font-family: var(--font-serif);
+    font-size: 40px;
+    font-weight: 700;
+    font-style: italic;
+    color: #7a1238;
+    letter-spacing: 0.2px;
+    line-height: 1.05;
+}
+
+.banner-leaf-svg {
+    display: inline-flex;
+    margin-left: 2px;
+}
+
+.banner-leaf-svg svg {
+    width: 24px;
+    height: 24px;
+    stroke: #c9a14a;
+    stroke-width: 2;
+    fill: none;
+}
+
+.banner-subtitle {
+    font-size: 14.5px;
+    color: #5e2a36;
+    line-height: 1.5;
+    margin: 0 0 20px 0;
+}
+
+.banner-cta-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-create-order {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 24px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #e4c572 0%, #c9a14a 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 5px 16px rgba(201, 161, 74, 0.36);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-create-order:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1.5px);
+    box-shadow: 0 7px 20px rgba(201, 161, 74, 0.48);
+}
+
+.banner-cta-leaf {
+    width: 26px;
+    height: 26px;
+    stroke: #c9a14a;
+    stroke-width: 1.9;
+    fill: none;
+    opacity: 0.9;
+    flex-shrink: 0;
+}
+
+/* Imagen hero-sodas.png fundida por los 4 bordes (máscara horizontal externa + vertical interna) */
+.banner-image-wrap {
+    position: relative;
+    height: 250px;
+    max-width: 58%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    z-index: 2;
+    /* La base de la foto baja detrás de la onda burdeos (que tiene z-index mayor) */
+    margin-bottom: -40px;
+    /* Lados: desvanecido largo para que no se vea el borde de la foto */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 80%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 18%, black 80%, transparent 100%);
+}
+
+.banner-drinks-img {
+    height: 250px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    /* Solo se desvanece arriba (la base la tapa la onda) */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 100%);
+}
+
+/* Onda burdeos con línea dorada en la parte inferior del banner */
+.banner-bottom-wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* ─── 4. Bottom Grid: Catálogo + Gráfica (misma altura) ─── */
+.dashboard-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.catalog-panel,
+.chart-panel {
+    background: #ffffff;
+    border: 1.5px solid rgba(242, 215, 222, 0.88);
+    border-radius: 22px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 22px rgba(122, 18, 56, 0.05);
+    scroll-margin-top: 24px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-title {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    color: #2b0b14;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.panel-title-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #fde8ee;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #7a1238;
+    flex-shrink: 0;
+}
+
+.panel-link {
+    font-size: 13px;
+    color: #7a1238;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.panel-link:hover {
+    opacity: 0.88;
+    transform: translateX(2px);
+}
+
+/* Píldora rosada clara para "Ver todo →" en Catálogo */
+.panel-pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: #fde8ee;
+    border: 1.5px solid #f4cfd9;
+    color: #7a1238;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.panel-pill-link:hover {
+    background: #fad8e2;
+    transform: translateX(2px);
+}
+
+/* Píldora blanca con borde rosado para "Ver todos en Pedidos →" y "Sin leer: N" */
+.panel-pill-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    background: #fff9fb;
+    border: 1.5px solid #ecc6d1;
+    color: #7a1238;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+a.panel-pill-outline:hover {
+    background: #fde8ee;
+    border-color: #d896a6;
+    transform: translateX(2px);
+}
+
+/* Catálogo de Sodas (Imagen ~130px, precio en píldora rosada, botón CIRCULAR burdeos ~36px) */
+.catalog-drinks-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    flex: 1;
+    align-items: stretch;
+}
+
+.catalog-drink-card {
+    background: #fff7f9;
+    border: 1.5px solid #f4d8e0;
+    border-radius: 18px;
+    padding: 14px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.catalog-drink-card:hover {
+    border-color: #d896a6;
+    background: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(122, 18, 56, 0.09);
+}
+
+.drink-thumb-container {
+    width: 100%;
+    height: 132px;
+    border-radius: 14px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    overflow: hidden;
+    padding: 6px;
+}
+
+.drink-thumb-img {
+    height: 124px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.catalog-drink-card:hover .drink-thumb-img {
+    transform: scale(1.05);
+}
+
+.drink-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2b0b14;
+    line-height: 1.25;
+    margin-bottom: 12px;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.drink-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: auto;
+    gap: 6px;
+}
+
+/* Precio en píldora rosada */
+.drink-price-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    border-radius: 9999px;
+    background: #fde8ee;
+    border: 1px solid #f4cfd9;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #7a1238;
+    white-space: nowrap;
+}
+
+.drink-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: #7a1238;
+    white-space: nowrap;
+}
+
+/* Botón CIRCULAR burdeos (~36px) con ícono de carrito blanco */
+.btn-catalog-cart {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #981b47 0%, #7a1238 100%);
+    color: #ffffff;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-decoration: none;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(122, 18, 56, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-catalog-cart:hover {
+    background: linear-gradient(135deg, #ad2052 0%, #8f1743 100%);
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(122, 18, 56, 0.38);
+}
+
+.btn-catalog-cart svg {
+    width: 17px;
+    height: 17px;
+    stroke: #ffffff;
+    stroke-width: 2.2;
+    fill: none;
+}
+
+/* Gráfica: píldora + "vs. semana anterior" */
+.chart-compare-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.chart-compare-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #8c606e;
+    white-space: nowrap;
+}
+
+/* Conservado para compatibilidad con dashboard_cliente */
+.btn-quick-add {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #e2c26f 0%, #c9a14a 100%);
+    color: #ffffff;
+    border: none;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(201, 161, 74, 0.3);
+}
+
+.btn-quick-add:hover {
+    transform: scale(1.1);
+}
+
+/* ─── Gráfica "Ventas de la semana" ─── */
+.chart-container {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.chart-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chart-grid-line {
+    stroke: #f2d8df;
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+.chart-axis-text {
+    font-size: 11px;
+    font-weight: 500;
+    fill: #7a525d;
+    font-family: var(--font-sans);
+}
+
+.chart-point {
+    cursor: pointer;
+    transition: r 0.15s ease;
+    fill: #7a1238;
+    stroke: #ffffff;
+    stroke-width: 2.2;
+}
+
+.chart-point:hover {
+    r: 6.5;
+}
+
+.chart-peak-badge-rect {
+    fill: #7a1238;
+}
+
+.chart-peak-badge-text {
+    fill: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-sans);
+}
+
+.chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #ffffff;
+    border: 1px solid #d896a6;
+    color: #2b0b14;
+    padding: 5px 11px;
+    border-radius: 9px;
+    font-size: 12px;
+    box-shadow: 0 6px 16px rgba(80, 15, 30, 0.15);
+    display: none;
+    z-index: 20;
+}
+
+.chart-tooltip.visible {
+    display: block;
+}
+
+/* ─── 5. Tablas Administrativas (Pedidos, Clientes, Mensajes de Contacto) ─── */
+.admin-section {
+    scroll-margin-top: 24px;
+}
+
+.pedidos-table-card {
+    background: #ffffff;
+    border: 1.5px solid rgba(242, 215, 222, 0.88);
+    border-radius: 24px;
+    padding: 26px 28px;
+    box-shadow: 0 6px 24px rgba(122, 18, 56, 0.05);
+}
+
+.admin-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.admin-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Círculo burdeos ~56px con ícono blanco en encabezado de Pedidos / Clientes / Mensajes */
+.admin-heading-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #981b47 0%, #7a1238 100%);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(122, 18, 56, 0.25);
+}
+
+.admin-heading-circle svg {
+    width: 25px;
+    height: 25px;
+    stroke: #ffffff;
+    stroke-width: 2;
+    fill: none;
+}
+
+.admin-section-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: #7a1238;
+    margin: 0;
+    line-height: 1.15;
+    letter-spacing: -0.3px;
+}
+
+.admin-table-subtitle {
+    font-size: 13.5px;
+    color: #7a5a64;
+    margin: 4px 0 0 0;
+}
+
+.admin-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.pedidos-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    color: #2b0b14;
+    min-width: 720px;
+}
+
+.pedidos-table thead th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7a1238;
+    background: #fdf0f4;
+    white-space: nowrap;
+}
+
+.pedidos-table thead th:first-child {
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+}
+
+.pedidos-table thead th:last-child {
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+.th-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.th-content svg {
+    width: 15px;
+    height: 15px;
+    stroke: #7a1238;
+    stroke-width: 2;
+    fill: none;
+    flex-shrink: 0;
+}
+
+.pedidos-table tbody td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #f7eaee;
+    vertical-align: middle;
+    line-height: 1.4;
+}
+
+.pedidos-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.pedidos-table tbody tr:hover {
+    background: #fffafc;
+}
+
+/* Código en píldora rosada */
+.order-code-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 13px;
+    border-radius: 9999px;
+    background: #fde8ee;
+    border: 1px solid #f5d1dc;
+    color: #7a1238;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+/* Celda Cliente con ícono de persona */
+.order-client-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.order-client-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fdf0f4;
+    border: 1px solid #f2d5de;
+    color: #7a1238;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.order-client-avatar svg {
+    width: 15px;
+    height: 15px;
+    stroke: #7a1238;
+    stroke-width: 2;
+    fill: none;
+}
+
+.table-cell-sub {
+    display: block;
+    font-size: 12px;
+    color: #8c606e;
+    margin-top: 2px;
+}
+
+/* Celda Método de Pago con ícono */
+.payment-method-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #3a1824;
+    white-space: nowrap;
+}
+
+.pay-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.pay-icon svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    fill: none;
+}
+
+.pay-icon.pay-nequi {
+    background: #f3e8ff;
+    color: #7e22ce;
+    border: 1px solid #e9d5ff;
+}
+
+.pay-icon.pay-tarjeta {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+}
+
+.pay-icon.pay-efectivo {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.pay-icon.pay-otro {
+    background: #fdf0f4;
+    color: #7a1238;
+    border: 1px solid #f4cfd9;
+}
+
+.order-total-text {
+    color: #7a1238;
+    font-weight: 800;
+    font-size: 14.5px;
+    white-space: nowrap;
+}
+
+.table-cell-message {
+    max-width: 340px;
+    white-space: normal;
+    line-height: 1.45;
+    color: #4a1e2a;
+}
+
+.table-empty-row {
+    text-align: center;
+    padding: 28px 14px !important;
+    color: #8c606e;
+    font-size: 14px;
+}
+
+/* Estado vacío con sobre SVG abierto (~90px) */
+.empty-messages-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px 24px;
+    text-align: center;
+    gap: 14px;
+}
+
+.empty-messages-state svg {
+    width: 92px;
+    height: 92px;
+}
+
+.empty-messages-state p {
+    margin: 0;
+    font-size: 14.5px;
+    color: #7a5a64;
+    font-weight: 500;
+}
+
+/* Badges de Estado con punto de color */
+.pedidos-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 13px;
+    border-radius: 9999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pedidos-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: currentColor;
+}
+
+.pedidos-badge.badge-pendiente {
+    background: #fef9c3;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.pedidos-badge.badge-pendiente::before {
+    background: #f59e0b;
+}
+
+.pedidos-badge.badge-preparando {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+.pedidos-badge.badge-preparando::before {
+    background: #2563eb;
+}
+
+.pedidos-badge.badge-entregado,
+.pedidos-badge.badge-completado,
+.pedidos-badge.badge-activo {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.pedidos-badge.badge-entregado::before,
+.pedidos-badge.badge-completado::before,
+.pedidos-badge.badge-activo::before {
+    background: #16a34a;
+}
+
+.pedidos-badge.badge-cancelado,
+.pedidos-badge.badge-inactivo {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.pedidos-badge.badge-cancelado::before,
+.pedidos-badge.badge-inactivo::before {
+    background: #dc2626;
+}
+
+/* Select de cambio de estado en estilo píldora blanca con borde gris suave y flecha */
+.admin-status-select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 7px 34px 7px 15px;
+    border-radius: 9999px;
+    border: 1.5px solid #dfd3d8;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237a525d' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: #2b0b14;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-status-select:focus {
+    border-color: #7a1238;
+    box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.1);
+}
+
+.admin-status-select:disabled {
+    background-color: #f8f4f6;
+    color: #8c606e;
+    opacity: 0.78;
+    cursor: not-allowed;
+}
+
+/* Botón marcar mensaje como leído en píldora burdeos pequeña */
+.btn-admin-read {
+    padding: 6px 14px;
+    border-radius: 9999px;
+    background: #7a1238;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-admin-read:hover {
+    background: #931845;
+    transform: translateY(-1px);
+}
+
+.btn-admin-read:disabled {
+    background: #ebe2e5;
+    color: #7a525d;
+    cursor: default;
+    transform: none;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── 6. Panel de Pedidos Recientes del Cliente (compatibilidad dashboard_cliente) ─── */
+.client-orders-panel {
+    background: #ffffff;
+    border: 1.5px solid rgba(242, 215, 222, 0.85);
+    border-radius: 20px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 20px rgba(140, 40, 65, 0.05);
+}
+
+.client-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.client-order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #fff5f7;
+    border: 1px solid #f6dbe2;
+    border-radius: 12px;
+    transition: all var(--transition-fast);
+}
+
+.client-order-item:hover {
+    border-color: #d896a6;
+    background: #ffffff;
+    transform: translateX(2px);
+    box-shadow: 0 4px 12px rgba(140, 40, 65, 0.06);
+}
+
+.client-order-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.client-order-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #7a1238;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.client-order-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+}
+
+.client-order-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.client-order-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2b0b14;
+}
+
+.client-order-meta {
+    font-size: 11.5px;
+    color: #734853;
+}
+
+.client-order-status-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.client-order-price {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #7a1238;
+}
+
+.client-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 9999px;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+.status-preparing {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+.status-completed {
+    background: #e2f9e8;
+    color: #176532;
+    border: 1px solid #b7edc5;
+}
+
+.status-cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+/* ─── Responsive Breakpoints ─── */
+@media (max-width: 1360px) {
+    .kpi-value {
+        font-size: 26px;
+    }
+    .kpi-icon-box {
+        width: 50px;
+        height: 50px;
+    }
+    .dashboard-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .dashboard-topbar {
+        flex-wrap: wrap;
+    }
+    .topbar-search-wrap {
+        order: 3;
+        flex: 1 1 100%;
+        margin-left: 0;
+    }
+    .catalog-drinks-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-main {
+        padding: 16px 14px 28px;
+    }
+    .greeting-title {
+        font-size: 22px;
+    }
+    .kpi-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+    .dashboard-banner {
+        padding: 22px 20px 40px;
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+    .banner-title {
+        justify-content: center;
+    }
+    .banner-image-wrap {
+        display: none;
+    }
+    .pedidos-table-card {
+        padding: 18px 16px;
+    }
+}
+
+/* ─── Páginas Admin: Clientes y Reportes (Fase 21) ─── */
+.admin-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-page-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #981b47 0%, #7a1238 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(122, 18, 56, 0.24);
+}
+
+.admin-page-icon-box svg {
+    width: 24px;
+    height: 24px;
+    stroke: #ffffff;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-page-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: #7a1238;
+    margin: 0;
+    line-height: 1.15;
+}
+
+.admin-page-subtitle {
+    font-size: 13.5px;
+    color: #734853;
+    margin: 3px 0 0 0;
+}
+
+.kpi-row-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.clientes-search-bar {
+    position: relative;
+    width: 340px;
+    max-width: 100%;
+}
+
+.clientes-search-bar svg {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    stroke: #7a1238;
+    stroke-width: 2;
+    fill: none;
+    pointer-events: none;
+}
+
+.clientes-search-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 16px 0 42px;
+    border-radius: 9999px;
+    border: 1.5px solid #ecc6d1;
+    background: #fff9fb;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    color: #2b0b14;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.clientes-search-input:focus {
+    border-color: #7a1238;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.1);
+}
+
+.reportes-mid-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.payment-bars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 6px;
+    flex: 1;
+    justify-content: center;
+}
+
+.payment-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.payment-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.payment-method-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.payment-method-pill.method-nequi {
+    background: #f5ebfc;
+    color: #6b21a8;
+    border: 1px solid #e2c9f7;
+}
+
+.payment-method-pill.method-tarjeta {
+    background: #fde8ee;
+    color: #7a1238;
+    border: 1px solid #f4c6d4;
+}
+
+.payment-method-pill.method-efectivo {
+    background: #e9f8ed;
+    color: #166534;
+    border: 1px solid #c0ebc9;
+}
+
+.payment-method-pill.method-otro {
+    background: #fef6e4;
+    color: #9a6b0d;
+    border: 1px solid #f5dfa8;
+}
+
+.payment-bar-amounts {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.payment-bar-total {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #2b0b14;
+}
+
+.payment-bar-pct {
+    font-size: 12px;
+    font-weight: 600;
+    color: #734853;
+}
+
+.payment-bar-track {
+    width: 100%;
+    height: 11px;
+    border-radius: 9999px;
+    background: #f9eaf0;
+    overflow: hidden;
+}
+
+.payment-bar-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.4s ease;
+}
+
+.payment-bar-fill.fill-nequi {
+    background: linear-gradient(90deg, #8b3bc8 0%, #6b21a8 100%);
+}
+
+.payment-bar-fill.fill-tarjeta {
+    background: linear-gradient(90deg, #9c1a49 0%, #7a1238 100%);
+}
+
+.payment-bar-fill.fill-efectivo {
+    background: linear-gradient(90deg, #27a454 0%, #166534 100%);
+}
+
+.payment-bar-fill.fill-otro {
+    background: linear-gradient(90deg, #dfbe6c 0%, #c9a14a 100%);
+}
+
+.top-prod-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-prod-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff5f8;
+    border: 1px solid #f4cfd9;
+    object-fit: contain;
+    padding: 3px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1100px) {
+    .kpi-row-3,
+    .reportes-mid-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-row {
+        grid-template-columns: 1fr;
+    }
+    .catalog-drinks-row {
+        grid-template-columns: 1fr;
+    }
+    .client-order-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+/* ─── Rediseño Parte Superior Dashboard Administrador (.admin-dashboard-main) ─── */
+.admin-dashboard-main .greeting-title {
+    font-family: var(--font-serif);
+    font-size: 30px;
+    font-weight: 700;
+    color: #6b0a30;
+    letter-spacing: -0.3px;
+    line-height: 1.18;
+    margin: 0;
+}
+
+.admin-dashboard-main .greeting-subtitle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.admin-dashboard-main .greeting-wave-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff0f5 0%, #fcdbe7 100%);
+    border: 1.5px solid #f7bfd4;
+    box-shadow: 0 3px 10px rgba(224, 69, 123, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.admin-dashboard-main .greeting-subtitle {
+    font-size: 15px;
+    color: #4a4044;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.35;
+}
+
+/* 4 Tarjetas de Estadísticas */
+.admin-dashboard-main .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.admin-dashboard-main .kpi-card {
+    background: #ffffff;
+    border: 1px solid rgba(242, 215, 224, 0.9);
+    border-radius: 18px;
+    padding: 20px 20px 26px;
+    min-height: 112px;
+    box-shadow: 0 6px 22px rgba(140, 19, 64, 0.06);
+}
+
+.admin-dashboard-main .kpi-card-pedidos {
+    background: linear-gradient(180deg, #fffdf7 0%, #fdf6e4 100%);
+    border-color: rgba(235, 215, 166, 0.85);
+    box-shadow: 0 6px 22px rgba(201, 160, 74, 0.08);
+}
+
+.admin-dashboard-main .kpi-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    color: #ffffff;
+}
+
+.admin-dashboard-main .kpi-icon-box.kpi-icon-wine {
+    background: linear-gradient(135deg, #a11a4c 0%, #8c1340 100%);
+    box-shadow: 0 6px 16px rgba(140, 19, 64, 0.28);
+}
+
+.admin-dashboard-main .kpi-icon-box.kpi-icon-gold-circle {
+    background: linear-gradient(135deg, #e5c673 0%, #d9b45a 100%);
+    box-shadow: 0 6px 16px rgba(217, 180, 90, 0.30);
+}
+
+.admin-dashboard-main .kpi-icon-box.kpi-icon-rose {
+    background: linear-gradient(135deg, #ec5a8e 0%, #e0457b 100%);
+    box-shadow: 0 6px 16px rgba(224, 69, 123, 0.28);
+}
+
+.admin-dashboard-main .kpi-icon-box.kpi-icon-lilac {
+    background: linear-gradient(135deg, #c8a2ea 0%, #b98ce0 100%);
+    box-shadow: 0 6px 16px rgba(185, 140, 224, 0.30);
+}
+
+.admin-dashboard-main .kpi-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: #4a373e;
+}
+
+.admin-dashboard-main .kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: #2b0b14;
+    letter-spacing: -0.4px;
+    margin-top: 3px;
+}
+
+.admin-dashboard-main .kpi-subnote {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6e5a61;
+    margin-top: 3px;
+}
+
+.admin-dashboard-main .kpi-badge.badge-pink-alert {
+    background: #fde4ed;
+    color: #c92a5d;
+    border: 1px solid #f7c3d5;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-dashboard-main .kpi-corner-icon {
+    position: absolute;
+    right: 16px;
+    bottom: 12px;
+    width: 25px;
+    height: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    opacity: 0.78;
+    pointer-events: none;
+}
+
+.admin-dashboard-main .kpi-corner-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.admin-dashboard-main .kpi-card-ventas .kpi-corner-icon {
+    color: #8c1340;
+}
+
+.admin-dashboard-main .kpi-card-pedidos .kpi-corner-icon {
+    color: #d9b45a;
+}
+
+.admin-dashboard-main .kpi-card-clientes .kpi-corner-icon {
+    color: #e0457b;
+}
+
+.admin-dashboard-main .kpi-card-stock .kpi-corner-icon {
+    color: #b98ce0;
+}
+
+.admin-dashboard-main .kpi-wave-svg {
+    height: 32px;
+}
+
+/* Banner Grande (sin z-index en contenedores para preservar mix-blend-mode: multiply) */
+.admin-dashboard-main .dashboard-banner {
+    position: relative;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.75) 0%, transparent 42%),
+        radial-gradient(circle at 82% 72%, rgba(248, 198, 218, 0.55) 0%, transparent 48%),
+        radial-gradient(circle at 62% 18%, rgba(255, 240, 246, 0.85) 0%, transparent 45%),
+        linear-gradient(102deg, #fff7fa 0%, #fdeaf1 48%, #f8d8e6 100%);
+    border: 1px solid rgba(242, 210, 222, 0.9);
+    border-radius: 22px;
+    padding: 32px 40px 44px;
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(140, 19, 64, 0.06);
+}
+
+.admin-dashboard-main .banner-content {
+    max-width: 490px;
+    position: relative;
+    z-index: auto;
+    flex: 1 1 auto;
+}
+
+.admin-dashboard-main .banner-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2.4px;
+    color: #c9a04a;
+    margin-bottom: 10px;
+}
+
+.admin-dashboard-main .banner-eyebrow::before,
+.admin-dashboard-main .banner-eyebrow::after {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: rgba(201, 160, 74, 0.65);
+    flex-shrink: 0;
+}
+
+.admin-dashboard-main .banner-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin: 0 0 14px 0;
+}
+
+.admin-dashboard-main .banner-title-line1,
+.admin-dashboard-main .banner-title-line2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.admin-dashboard-main .title-sodas {
+    font-family: var(--font-serif);
+    font-size: 58px;
+    font-weight: 700;
+    font-style: italic;
+    color: #8c1340;
+    letter-spacing: -0.6px;
+    line-height: 1.02;
+}
+
+.admin-dashboard-main .title-italianas {
+    font-family: var(--font-serif);
+    font-size: 58px;
+    font-weight: 700;
+    font-style: italic;
+    color: #c9a04a;
+    letter-spacing: -0.4px;
+    line-height: 1.02;
+}
+
+.admin-dashboard-main .banner-leaf-svg {
+    width: 28px;
+    height: 28px;
+    stroke: #c9a04a;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    flex-shrink: 0;
+}
+
+.admin-dashboard-main .banner-leaf-svg--sm {
+    width: 24px;
+    height: 24px;
+}
+
+.admin-dashboard-main .banner-subtitle {
+    font-size: 15px;
+    color: #3f262e;
+    line-height: 1.5;
+    max-width: 410px;
+    margin: 0 0 22px 0;
+}
+
+.admin-dashboard-main .btn-create-order {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #9c1849 0%, #8c1340 55%, #6b0a30 100%);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 600;
+    border: none;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(140, 19, 64, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.admin-dashboard-main .btn-create-order:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1.5px);
+    box-shadow: 0 8px 22px rgba(140, 19, 64, 0.36);
+}
+
+.admin-dashboard-main .banner-image-wrap {
+    position: relative;
+    z-index: auto;
+    flex: 0 1 52%;
+    max-width: 540px;
+    height: 276px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin-bottom: -44px;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.admin-dashboard-main .banner-drinks-img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: right bottom;
+    display: block;
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 12%, black 95%, transparent 100%);
+}
+
+.admin-dashboard-main .banner-bottom-wave {
+    position: absolute;
+    z-index: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 44px;
+    pointer-events: none;
+}
+
+/* Responsive solicitado para dashboard_admin */
+@media (max-width: 1100px) {
+    .admin-dashboard-main .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-dashboard-main .dashboard-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        padding: 28px 24px 0;
+        min-height: auto;
+        gap: 18px;
+    }
+
+    .admin-dashboard-main .banner-content {
+        max-width: 100%;
+    }
+
+    .admin-dashboard-main .banner-title {
+        justify-content: flex-start;
+    }
+
+    .admin-dashboard-main .title-sodas,
+    .admin-dashboard-main .title-italianas {
+        font-size: 40px;
+    }
+
+    .admin-dashboard-main .banner-image-wrap {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        height: 220px;
+        justify-content: center;
+        margin-top: 4px;
+        margin-bottom: 0;
+    }
+
+    .admin-dashboard-main .banner-drinks-img {
+        height: 100%;
+        object-position: center bottom;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+}
+
+@media (max-width: 640px) {
+    .admin-dashboard-main .kpi-row {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-dashboard-main .greeting-title {
+        font-size: 25px;
+    }
+
+    .admin-dashboard-main .greeting-subtitle {
+        font-size: 14px;
+    }
+
+    .admin-dashboard-main .banner-image-wrap {
+        height: 185px;
+    }
+}
+
+/* ─── Ajustes de alineación: saludo en una línea y tarjetas sin textos partidos ─── */
+.admin-dashboard-main .dashboard-topbar {
+    gap: 18px;
+}
+
+.admin-dashboard-main .topbar-welcome {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.admin-dashboard-main .greeting-title {
+    font-size: 28px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-dashboard-main .greeting-subtitle {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.admin-dashboard-main .topbar-search-wrap {
+    flex: 0 1 280px;
+    min-width: 180px;
+}
+
+.admin-dashboard-main .topbar-actions {
+    flex-shrink: 0;
+}
+
+/* Tarjetas: el texto no se parte y la etiqueta (Alerta, -100%) va fija en la esquina */
+.admin-dashboard-main .kpi-card {
+    position: relative;
+    padding: 18px 16px 30px;
+}
+
+.admin-dashboard-main .kpi-left {
+    min-width: 0;
+}
+
+.admin-dashboard-main .kpi-data {
+    min-width: 0;
+}
+
+.admin-dashboard-main .kpi-label {
+    white-space: nowrap;
+}
+
+.admin-dashboard-main .kpi-subnote {
+    white-space: nowrap;
+}
+
+.admin-dashboard-main .kpi-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    margin: 0;
+    padding: 3px 9px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+
+@media (max-width: 1250px) {
+    .admin-dashboard-main .kpi-icon-box {
+        width: 48px;
+        height: 48px;
+    }
+    .admin-dashboard-main .kpi-value {
+        font-size: 24px;
+    }
+    .admin-dashboard-main .greeting-subtitle {
+        white-space: normal;
+    }
+}
+
+/* ─── Tarjetas como el diseño de referencia: más bajas, "Alerta" junto al título ─── */
+.admin-dashboard-main .kpi-card {
+    padding: 16px 18px 26px;
+    min-height: 0;
+}
+
+.admin-dashboard-main .kpi-card-pedidos {
+    background: #ffffff;
+    border-color: rgba(242, 215, 224, 0.9);
+}
+
+.admin-dashboard-main .kpi-label {
+    font-weight: 600;
+    color: #3a2a30;
+}
+
+.admin-dashboard-main .kpi-badge {
+    top: 16px;
+    right: 16px;
+    padding: 5px 14px;
+    font-size: 13px;
+}
+
+.admin-dashboard-main .kpi-corner-icon {
+    right: 18px;
+    bottom: 14px;
+    width: 30px;
+    height: 30px;
+    opacity: 1;
+}
+
+.admin-dashboard-main .kpi-corner-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke-width: 2.3;
+}
+
+.admin-dashboard-main .kpi-wave-svg {
+    height: 26px;
+}
+
+/* ─── Banner: imagen de las sodas grande, ocupando todo el lado derecho (como el diseño) ─── */
+@media (min-width: 901px) {
+    .admin-dashboard-main .dashboard-banner {
+        min-height: 290px;
+    }
+
+    .admin-dashboard-main .banner-content {
+        max-width: 44%;
+    }
+
+    .admin-dashboard-main .banner-image-wrap {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 58%;
+        max-width: none;
+        height: auto;
+        margin: 0;
+    }
+
+    .admin-dashboard-main .banner-drinks-img {
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
+        object-position: center 70%;
+        mix-blend-mode: normal;
+        /* Bordes difuminados: no se ve el recuadro de la foto */
+        -webkit-mask-image:
+            linear-gradient(to right, transparent 0%, #000 16%, #000 100%),
+            linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+            linear-gradient(to right, transparent 0%, #000 16%, #000 100%),
+            linear-gradient(to bottom, transparent 0%, #000 10%, #000 100%);
+        mask-composite: intersect;
+    }
+}
+
+/* Bajo stock: el texto "X sodas • Y insumos" no pasa por debajo del triángulo */
+.admin-dashboard-main .kpi-card-stock .kpi-left {
+    padding-right: 34px;
+}
+
+.admin-dashboard-main .kpi-card-stock .kpi-subnote {
+    white-space: normal;
+}
+
+/* Banner: las sodas se ven completas (sin recortar) y de tamaño moderado */
+@media (min-width: 901px) {
+    .admin-dashboard-main .banner-image-wrap {
+        top: 14px;
+        right: 12px;
+        bottom: 10px;
+        width: 54%;
+    }
+
+    .admin-dashboard-main .banner-drinks-img {
+        object-fit: contain;
+        object-position: right bottom;
+    }
+}
+
+/* Banner: tamaño intermedio de las sodas (ni recortadas ni pequeñas) */
+@media (min-width: 901px) {
+    .admin-dashboard-main .banner-image-wrap {
+        top: 4px;
+        right: 0;
+        bottom: 0;
+        width: 63%;
+    }
+}
+
+/* Banner: sodas más altas (ocupan casi todo el alto del banner) */
+@media (min-width: 901px) {
+    .admin-dashboard-main .dashboard-banner {
+        min-height: 310px;
+    }
+
+    .admin-dashboard-main .banner-subtitle {
+        max-width: 350px;
+    }
+
+    .admin-dashboard-main .banner-image-wrap {
+        top: 0;
+        width: 68%;
+    }
+
+    .admin-dashboard-main .banner-drinks-img {
+        object-fit: cover;
+        object-position: right bottom;
+    }
+}
+
+/* Banner: sodas más largas a lo ancho, con la altura anterior */
+@media (min-width: 901px) {
+    .admin-dashboard-main .dashboard-banner {
+        min-height: 290px;
+    }
+
+    .admin-dashboard-main .banner-image-wrap {
+        top: 22px;
+        bottom: 0;
+        width: 60%;
+    }
+
+    .admin-dashboard-main .banner-drinks-img {
+        object-fit: cover;
+        object-position: center bottom;
+    }
+}
+
+/* Banner: imagen nueva con fondo transparente (banner-sodas.png), 56% de ancho, completa */
+@media (min-width: 901px) {
+    .admin-dashboard-main .banner-image-wrap {
+        top: 12px;
+        right: 16px;
+        bottom: 6px;
+        width: 56%;
+    }
+
+    .admin-dashboard-main .banner-drinks-img {
+        object-fit: contain;
+        object-position: right bottom;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* ─── Tarjetas del cliente con el estilo del admin ─── */
+/* La etiqueta (Al día, Nivel Bronce, 16 oz…) va debajo del número, no en la esquina */
+.cliente-kpis .kpi-badge {
+    position: static;
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: 8px;
+}
+
+.cliente-kpis .kpi-card {
+    padding-bottom: 32px;
+}
+
+.cliente-kpis .kpi-value {
+    font-size: 24px;
+    line-height: 1.15;
+    white-space: normal;
+}
+
+.cliente-kpis .kpi-card .kpi-left {
+    align-items: flex-start;
+}
+
+/* La etiqueta baja a su propia línea, alineada con el texto (no al lado) */
+.cliente-kpis .kpi-card {
+    flex-wrap: wrap;
+}
+
+.cliente-kpis .kpi-card .kpi-left {
+    flex: 1 0 100%;
+}
+
+.cliente-kpis .kpi-badge {
+    margin-left: 70px;
+    margin-top: 6px;
+}
+
+/* Admin: la etiqueta de comparación (↓ -100%, ↑ +20%) baja a su propia línea bajo el número,
+   igual que en el cliente, para no tapar "Ventas hoy" / "Pedidos hoy" */
+.admin-dashboard-main .kpi-row .kpi-card {
+    flex-wrap: wrap;
+}
+.admin-dashboard-main .kpi-row .kpi-card .kpi-left {
+    flex: 1 0 100%;
+}
+.admin-dashboard-main .kpi-row .kpi-badge {
+    position: static;
+    display: inline-block;
+    align-self: flex-start;
+    margin: 6px 0 0 70px;
+}

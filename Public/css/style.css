@@ -1,0 +1,14 @@
+/**
+ * Fancy Italian Soda - Master Stylesheet
+ * Imports all modular stylesheets
+ */
+@import url('variables.css');
+@import url('base.css');
+@import url('sidebar.css');
+@import url('dashboard.css');
+@import url('modal.css');
+@import url('navbar.css');
+@import url('hero.css');
+@import url('categories.css');
+@import url('products.css');
+@import url('responsive.css');

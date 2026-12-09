@@ -1,0 +1,181 @@
+/**
+ * Fancy Italian Soda - Base & Global Styles (Tema Fresa & Borgoña)
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-body, #fceef2);
+    background-image: 
+        radial-gradient(circle at 80% 18%, rgba(245, 180, 195, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 15% 75%, rgba(240, 160, 180, 0.25) 0%, transparent 45%);
+    background-attachment: fixed;
+    color: var(--text-dark, #2b0b14);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    outline: none;
+    background: none;
+    cursor: pointer;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #fceef2;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d896a6;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #741d34;
+}
+
+/* ─── Toast Notifications ─── */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.toast-item {
+    background: #ffffff;
+    border: 1.5px solid rgba(230, 185, 85, 0.6);
+    box-shadow: 0 10px 30px rgba(100, 20, 40, 0.15), 0 0 14px rgba(230, 185, 85, 0.25);
+    backdrop-filter: blur(12px);
+    color: #2b0b14;
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toast-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast-item strong {
+    color: #741d34;
+}
+
+.toast-close {
+    font-size: 18px;
+    color: rgba(43, 11, 20, 0.5);
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.15s;
+}
+
+.toast-close:hover {
+    color: #741d34;
+}
+
+/* ─── Floating Cart Badge ─── */
+.cart-floating-badge {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--gold-gradient);
+    color: #360c16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(220, 150, 50, 0.35);
+    cursor: pointer;
+    z-index: 999;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
+}
+
+.cart-floating-badge.visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.cart-floating-badge:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(220, 150, 50, 0.5);
+}
+
+.cart-counter {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #e61938;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+}
+
+/* Logo de la marca (vaso rosado con estrellas) en menú, footer, login y registro */
+.brand-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-logo .logo-icon-svg {
+    width: 52px;
+    height: 52px;
+}
+
+.footer-brand-cup {
+    width: 52px;
+    height: 52px;
+}

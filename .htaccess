@@ -1,0 +1,50 @@
+# Soda Italiana - .htaccess raíz
+# FASE 29: Arquitectura MVC y Front Controller
+
+# ──────────────────────────────────────────────
+# 1. Desactivar listado de directorios
+# ──────────────────────────────────────────────
+Options -Indexes
+
+# ──────────────────────────────────────────────
+# 2. Bloquear acceso a archivos sensibles
+#    *.sql, *.md, *.log
+# ──────────────────────────────────────────────
+<FilesMatch "\.(sql|md|log)$">
+    Require all denied
+</FilesMatch>
+
+# ──────────────────────────────────────────────
+# 3. Bloquear acceso a archivos ocultos
+#    (.htaccess, .env, .git, etc.)
+# ──────────────────────────────────────────────
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# ──────────────────────────────────────────────
+# 4. Enrutamiento Front Controller
+# ──────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Si el archivo o directorio solicitado existe físicamente, no reescribir
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Reenviar todas las demás rutas a index.php
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
+
+# ──────────────────────────────────────────────
+# 5. Página de error 404 personalizada (fallback Apache)
+# ──────────────────────────────────────────────
+# Local con Laragon (localhost/bebidas-respaldo): el sitio está en esa subcarpeta
+<If "%{HTTP_HOST} =~ /^(localhost|127\.0\.0\.1)/">
+    ErrorDocument 404 /bebidas-respaldo/index.php
+</If>
+# bebidas.test y el hosting (InfinityFree): el sitio está en la raíz
+<Else>
+    ErrorDocument 404 /index.php
+</Else>

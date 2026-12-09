@@ -1,0 +1,1181 @@
+/**
+ * Fancy Italian Soda - Inventario Stylesheet (Public/css/inventario.css)
+ * Rediseño Fase 24 — Paleta Burdeos (#7a1238), Dorado (#c9a14a), Rosado Claro y Blanco
+ * NOTA: No modifica estilos del menú lateral (sidebar.css permanece intacto).
+ */
+
+/* ─── Layout del Área de Contenido ─── */
+.inv-main {
+    flex: 1;
+    min-width: 0;
+    padding: 0 !important;
+    background: #fdf3f6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.inv-content-inner {
+    flex: 1;
+    padding: 26px 36px 28px;
+    min-width: 0;
+}
+
+/* ─── 1. Encabezado "Control de Inventario" ─── */
+.inv-topbar {
+    margin-bottom: 22px;
+    align-items: flex-start;
+}
+
+.inv-heading-wrap {
+    min-width: 0;
+}
+
+.inv-page-title {
+    font-family: var(--font-serif);
+    font-size: 44px;
+    font-weight: 700;
+    color: #7a1238;
+    margin: 0;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.inv-title-gold {
+    font-style: italic;
+    color: #c9a14a;
+    font-weight: 700;
+}
+
+.inv-title-leaf {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    transform: translateY(-2px);
+}
+
+.inv-page-subtitle {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    color: #3f1c26;
+    margin: 8px 0 0 0;
+    font-weight: 500;
+}
+
+/* ─── 2. Cuatro Tarjetas de Indicadores ─── */
+.inv-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.inv-kpi-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 18px 20px;
+    border: 1px solid rgba(242, 215, 222, 0.9);
+    box-shadow: 0 8px 24px rgba(122, 18, 56, 0.055);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inv-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(122, 18, 56, 0.09);
+}
+
+.inv-kpi-icon-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: #fdeef3;
+    border: 1px solid #f7d8e3;
+    color: #7a1238;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.inv-kpi-icon-box svg {
+    width: 30px;
+    height: 30px;
+    stroke: #7a1238;
+}
+
+.inv-kpi-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inv-kpi-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.inv-kpi-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #3a1220;
+    line-height: 1.22;
+}
+
+.inv-kpi-value {
+    font-size: 40px;
+    font-weight: 800;
+    color: #2f0a16;
+    line-height: 1.05;
+    letter-spacing: -0.8px;
+}
+
+.inv-kpi-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 13px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.inv-kpi-pill.pill-lilac {
+    background: #ede6fb;
+    color: #5b21b6;
+}
+
+.inv-kpi-pill.pill-yellow {
+    background: #fef2c7;
+    color: #925b0c;
+}
+
+.inv-kpi-pill.pill-green {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.inv-kpi-pill.pill-red {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ─── 3. Tres Pestañas Grandes + Línea Rosada ─── */
+.inv-tabs-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1.5px solid #efd0db;
+    flex-wrap: wrap;
+}
+
+.inv-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #7a1238;
+    background: #ffffff;
+    border: 1.5px solid #efd0db;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(122, 18, 56, 0.045);
+    white-space: nowrap;
+}
+
+.inv-tab-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.inv-tab-btn:hover:not(.is-active) {
+    background: #fff7fa;
+    border-color: #d696ab;
+    transform: translateY(-1px);
+}
+
+.inv-tab-btn.is-active {
+    background: linear-gradient(135deg, #8b1640 0%, #670c2d 100%);
+    color: #ffffff;
+    border-color: #7a1238;
+    box-shadow: 0 6px 18px rgba(122, 18, 56, 0.28);
+}
+
+.inv-tab-badge {
+    min-width: 26px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 9999px;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 224, 235, 0.28);
+    color: #ffffff;
+}
+
+.inv-tab-btn:not(.is-active) .inv-tab-badge {
+    background: #fde7ee;
+    color: #7a1238;
+}
+
+/* ─── 4. Tarjeta y Tabla de Inventario ─── */
+.inv-card {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 22px 24px 24px;
+    border: 1px solid rgba(242, 215, 222, 0.92);
+    box-shadow: 0 10px 28px rgba(122, 18, 56, 0.055);
+}
+
+.inv-controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.inv-search-wrap {
+    position: relative;
+    flex: 1 1 320px;
+    max-width: 440px;
+    min-width: 220px;
+}
+
+.inv-search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 18px 0 44px;
+    border-radius: 9999px;
+    border: 1.5px solid #9c4a66;
+    background: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: #2b0b14;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box;
+}
+
+.inv-search-input::placeholder {
+    color: #9e7582;
+    font-style: italic;
+}
+
+.inv-search-input:focus {
+    border-color: #7a1238;
+    box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.12);
+}
+
+.inv-search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #7a1238;
+    pointer-events: none;
+}
+
+.inv-info-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    border-radius: 9999px;
+    background: #fdf0f4;
+    border: 1px solid #f4d5df;
+    color: #4a202d;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.inv-info-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.8px solid #7a1238;
+    color: #7a1238;
+    font-size: 12px;
+    font-weight: 800;
+    font-style: normal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Contenedor de scroll horizontal interno para la tabla */
+.inv-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.inv-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    min-width: 880px;
+}
+
+.inv-table thead th {
+    background: #fbeaf0;
+    color: #7a1238;
+    font-weight: 800;
+    text-align: left;
+    padding: 13px 14px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.inv-table thead th:first-child {
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+}
+
+.inv-table thead th:last-child {
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+.inv-table th.col-center,
+.inv-table td.col-center {
+    text-align: center;
+}
+
+.inv-table th.col-right,
+.inv-table td.col-right {
+    text-align: right;
+}
+
+.inv-table tbody td {
+    padding: 16px 14px;
+    border-bottom: 1px solid #f6e7ec;
+    color: #2b0b14;
+    vertical-align: middle;
+}
+
+.inv-table tbody tr:hover td {
+    background: #fff9fb;
+}
+
+.inv-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ITEM #1 en píldora rosada */
+.inv-item-id-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    padding: 5px 11px;
+    border-radius: 9999px;
+    background: #fde9ef;
+    color: #7a1238;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Celda Nombre de la Soda con miniatura ~88px */
+.inv-soda-cell {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 280px;
+}
+
+.inv-soda-thumb {
+    width: 86px;
+    height: 86px;
+    border-radius: 16px;
+    background: #fff7fa;
+    border: 1px solid #f5dce5;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+}
+
+.inv-soda-thumb.is-cover-wrap {
+    padding: 3px 0 0 0;
+    background: #0c2238;
+    border-color: #1c354f;
+}
+
+.inv-soda-thumb-img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.inv-soda-thumb-img.is-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    clip-path: inset(0 0 0 6%);
+}
+
+.inv-soda-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.inv-item-name {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #7a1238;
+    line-height: 1.25;
+}
+
+.inv-item-sub {
+    font-size: 13px;
+    color: #463038;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 340px;
+}
+
+/* Píldoras de Categoría con color e icono */
+.inv-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.inv-cat-pill svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.inv-cat-pill.cat-frutales {
+    background: #fde9f0;
+    color: #7a1238;
+}
+
+.inv-cat-pill.cat-clasicas {
+    background: #efe7fc;
+    color: #5b21b6;
+}
+
+.inv-cat-pill.cat-tropicales {
+    background: #fef3d1;
+    color: #925b0c;
+}
+
+.inv-cat-pill.cat-especiales {
+    background: #e3f6ed;
+    color: #0f766e;
+}
+
+.inv-cat-pill.cat-bebidas {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+/* Precio en una sola línea */
+.inv-price-val {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #7a1238;
+    white-space: nowrap;
+}
+
+/* Stock Actual */
+.inv-stock-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.inv-stock-num {
+    font-size: 17px;
+    font-weight: 800;
+    color: #1f0810;
+}
+
+.inv-stock-unit {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6b4e58;
+}
+
+.inv-min-val {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #3a1a24;
+}
+
+/* Estado (Óptimo / Bajo / Agotado) */
+.inv-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.inv-badge svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.inv-badge-optimo {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.inv-badge-bajo {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.inv-badge-critico,
+.inv-badge-agotado {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* Botón Ajustar en píldora con borde burdeos */
+.btn-inv-ajustar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1.5px solid #7a1238;
+    color: #7a1238;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-inv-ajustar:hover {
+    background: #7a1238;
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(122, 18, 56, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Celdas de Historial de Movimientos */
+.inv-date-cell {
+    font-size: 13px;
+    color: #46202c;
+    white-space: nowrap;
+}
+
+.inv-stock-flow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.inv-flow-prev {
+    color: #7b5a65;
+    font-weight: 600;
+}
+
+.inv-flow-arrow {
+    color: #c9a14a;
+    font-weight: 800;
+}
+
+.inv-flow-next {
+    color: #2b0b14;
+    font-weight: 800;
+}
+
+.inv-diff-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    padding: 4px 11px;
+    border-radius: 9999px;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.inv-diff-pos {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.inv-diff-neg {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.inv-diff-zero {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.inv-motivo-cell {
+    font-size: 13px;
+    color: #4a1e2a;
+    max-width: 280px;
+}
+
+.inv-user-cell {
+    font-size: 13px;
+    color: #6e4e58;
+    white-space: nowrap;
+}
+
+.inv-empty-cell {
+    text-align: center;
+    padding: 36px 16px !important;
+    color: #734853;
+    font-size: 14px;
+}
+
+/* ─── 5. Onda Inferior (Área de contenido, NO en el menú lateral) ─── */
+.inv-bottom-wave-wrap {
+    width: 100%;
+    line-height: 0;
+    overflow: hidden;
+    margin-top: auto;
+    pointer-events: none;
+}
+
+.inv-bottom-wave-svg {
+    width: 100%;
+    height: 62px;
+    display: block;
+}
+
+/* ─── 6. Modal de Ajuste de Stock (Misma lógica y estética refinada) ─── */
+.inv-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 3, 9, 0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.inv-modal-overlay.is-open {
+    display: flex;
+}
+
+.inv-modal-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(43, 11, 20, 0.35);
+    overflow: hidden;
+    animation: modalAppear 0.24s ease-out;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.inv-modal-header {
+    background: linear-gradient(135deg, #8b1640 0%, #6d0e31 100%);
+    color: #ffffff;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.inv-modal-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inv-modal-close {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 0.85;
+}
+
+.inv-modal-close:hover {
+    opacity: 1;
+}
+
+.inv-modal-body {
+    padding: 24px;
+}
+
+.inv-modal-item-info {
+    background: #fff3f6;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(122, 18, 56, 0.12);
+}
+
+.inv-modal-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-burgundy);
+    margin: 0 0 4px 0;
+}
+
+.inv-modal-item-stock {
+    font-size: 12.5px;
+    color: #734853;
+}
+
+.inv-op-selector {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.inv-op-btn {
+    padding: 9px 8px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(122, 18, 56, 0.2);
+    background: #ffffff;
+    color: #734853;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.inv-op-btn.is-selected {
+    border-color: var(--color-burgundy);
+    background: #fff0f4;
+    color: var(--color-burgundy);
+    box-shadow: 0 2px 8px rgba(122, 18, 56, 0.15);
+}
+
+.inv-quick-deltas {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.inv-delta-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #f7e8ec;
+    border: 1px solid rgba(122, 18, 56, 0.15);
+    color: var(--color-burgundy);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.inv-delta-btn:hover {
+    background: #ebd2d9;
+}
+
+.inv-form-group {
+    margin-bottom: 16px;
+}
+
+.inv-form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2b0b14;
+    margin-bottom: 6px;
+}
+
+.inv-form-input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(122, 18, 56, 0.2);
+    font-size: 14px;
+    color: #2b0b14;
+    outline: none;
+    transition: border 0.2s;
+    box-sizing: border-box;
+}
+
+.inv-form-input:focus {
+    border-color: var(--color-burgundy);
+    box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.1);
+}
+
+.inv-preview-box {
+    background: #faf5f7;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-burgundy);
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.inv-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 0 24px 22px;
+}
+
+.btn-inv-cancel {
+    padding: 10px 18px;
+    border-radius: 9999px;
+    background: #f5e4e8;
+    border: none;
+    color: #734853;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-inv-save {
+    padding: 10px 24px;
+    border-radius: 9999px;
+    background: var(--color-burgundy);
+    border: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(122, 18, 56, 0.25);
+    transition: transform 0.15s ease;
+}
+
+.btn-inv-save:hover {
+    transform: translateY(-1px);
+    background: #640e2d;
+}
+
+/* ─── 7. Responsive (1536, 1366, tablet y celular sin scroll horizontal de página) ─── */
+@media (max-width: 1420px) {
+    .inv-content-inner {
+        padding: 22px 26px 24px;
+    }
+
+    .inv-page-title {
+        font-size: 38px;
+    }
+
+    .inv-kpi-card {
+        padding: 16px 16px;
+        gap: 13px;
+    }
+
+    .inv-kpi-icon-box {
+        width: 56px;
+        height: 56px;
+    }
+
+    .inv-kpi-value {
+        font-size: 34px;
+    }
+
+    .inv-tab-btn {
+        padding: 10px 18px;
+        font-size: 13.5px;
+    }
+}
+
+@media (max-width: 1180px) {
+    .inv-kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .inv-layout .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        height: 100vh;
+    }
+
+    .inv-layout .btn-sidebar-toggle {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 110;
+        margin: 0;
+        box-shadow: 0 4px 12px rgba(122, 18, 56, 0.28);
+    }
+
+    .inv-content-inner {
+        padding: 64px 16px 24px;
+    }
+
+    .inv-page-title {
+        font-size: 30px;
+    }
+
+    .inv-title-leaf {
+        width: 26px;
+        height: 26px;
+    }
+
+    .inv-page-subtitle {
+        font-size: 13px;
+    }
+
+    .inv-kpi-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .inv-kpi-card {
+        padding: 14px 12px;
+        gap: 10px;
+        border-radius: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .inv-kpi-body {
+        width: 100%;
+    }
+
+    .inv-kpi-icon-box {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+    }
+
+    .inv-kpi-icon-box svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .inv-kpi-label {
+        font-size: 12.5px;
+    }
+
+    .inv-kpi-value {
+        font-size: 28px;
+    }
+
+    .inv-kpi-pill {
+        padding: 4px 9px;
+        font-size: 11px;
+    }
+
+    /* Pestañas deslizables horizontalmente en celular */
+    .inv-tabs-header {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        padding-bottom: 14px;
+        scrollbar-width: thin;
+    }
+
+    .inv-tab-btn {
+        flex: 0 0 auto;
+        padding: 9px 15px;
+        font-size: 13px;
+    }
+
+    .inv-card {
+        padding: 16px 14px;
+        border-radius: 20px;
+    }
+
+    .inv-controls-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .inv-search-wrap {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .inv-info-pill {
+        border-radius: 14px;
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .inv-bottom-wave-svg {
+        height: 42px;
+    }
+}
+
+@media (max-width: 480px) {
+    .inv-op-selector {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ─── Tabla de inventario más compacta: cabe completa con "Acciones" sin desplazar de lado ─── */
+@media (min-width: 769px) {
+    .inv-table {
+        min-width: 0;
+        font-size: 13.5px;
+    }
+    .inv-table thead th {
+        padding: 12px 10px;
+        font-size: 11.5px;
+    }
+    .inv-table tbody td {
+        padding: 12px 10px;
+    }
+    /* Descripción de la soda: máximo 2 líneas */
+    .inv-table .inv-item-sub {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 12.5px;
+        max-width: 230px;
+    }
+    .inv-table .inv-item-name {
+        font-size: 14.5px;
+    }
+    .inv-table .inv-soda-cell img {
+        width: 64px;
+        height: 64px;
+    }
+    .inv-table .inv-soda-cell {
+        gap: 12px;
+    }
+    .inv-table .btn-inv-ajustar {
+        padding: 7px 14px;
+        white-space: nowrap;
+    }
+}
+
+/* Tabla de inventario: más ajustada para que se vea entera (con "Ajustar") sin deslizar */
+@media (min-width: 769px) {
+    .inv-table .inv-soda-thumb {
+        width: 58px;
+        height: 58px;
+        border-radius: 12px;
+        flex-shrink: 0;
+    }
+    .inv-table .inv-soda-cell img,
+    .inv-table .inv-soda-thumb-img {
+        width: 100%;
+        height: 100%;
+    }
+    .inv-table .inv-item-sub {
+        max-width: 190px;
+    }
+    /* Categoría en dos líneas si es larga ("Sodas Italianas Clásicas") */
+    .inv-table .inv-cat-pill {
+        white-space: normal;
+        max-width: 140px;
+        line-height: 1.25;
+        text-align: center;
+    }
+    .inv-table .inv-price-val {
+        white-space: nowrap;
+    }
+    .inv-table thead th,
+    .inv-table tbody td {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+    .inv-table th.col-right,
+    .inv-table td.col-right {
+        padding-right: 14px;
+    }
+}
+
+/* Pantallas medianas: el botón "Ajustar" queda solo con el lápiz */
+@media (min-width: 769px) and (max-width: 1400px) {
+    .inv-table .btn-inv-ajustar span {
+        display: none;
+    }
+    .inv-table .btn-inv-ajustar {
+        padding: 8px 10px;
+    }
+    .inv-table .inv-item-sub {
+        max-width: 160px;
+    }
+}
+
+/* Inventario (tabla de sodas): solo foto + nombre, sin descripción. En insumos se deja la unidad */
+#tablaSodas .inv-item-sub {
+    display: none !important;
+}

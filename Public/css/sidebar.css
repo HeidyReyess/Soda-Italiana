@@ -1,0 +1,453 @@
+/**
+ * Fancy Italian Soda - Sidebar Navigation Styles (Tema Fresa & Borgoña)
+ * Compartido en dashboard_admin, dashboard_cliente, catalogo, pedidos, favoritos e inventario
+ */
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--bg-body, #fceef2);
+}
+
+/* ─── Sidebar ─── */
+.sidebar {
+    width: 236px;
+    background: linear-gradient(180deg, #7a1238 0%, #5e0d2a 60%, #44081d 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    flex-shrink: 0;
+    z-index: 50;
+    overflow: hidden;
+    box-shadow: 4px 0 24px rgba(80, 15, 30, 0.16);
+}
+
+/* Hoja verde transparente en esquina superior izquierda (~110px, sin tapar logo) */
+.sidebar::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    width: 108px;
+    height: 108px;
+    background: url('../img/diseno/login-hoja-sup-izq.png') no-repeat top left / contain;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Sidebar Brand Header */
+.sidebar-header {
+    padding: 36px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+.sidebar-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+}
+
+.sidebar-logo-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-logo-icon svg {
+    width: 44px;
+    height: 44px;
+}
+
+.sidebar-brand-name {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    font-style: italic;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+    line-height: 1.1;
+    /* Cabe en el ancho del menú: "Fancy Italian" arriba y "Soda" centrado debajo */
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+}
+
+/* Sidebar Navigation Menu */
+.sidebar-menu {
+    list-style: none;
+    padding: 8px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    position: relative;
+    z-index: 5;
+    overflow-y: auto;
+}
+
+.sidebar-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 9999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: rgba(255, 240, 245, 0.9);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.sidebar-menu-item:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(2px);
+}
+
+.sidebar-menu-item svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* Active State — Píldora crema/dorado claro (#fdf1d8) con texto e ícono burdeos */
+.sidebar-menu-item.is-active {
+    background: #fdf1d8;
+    color: #7a1238;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.sidebar-menu-item.is-active:hover {
+    background: #fdf1d8;
+    color: #7a1238;
+    transform: none;
+}
+
+.sidebar-menu-item.is-active svg {
+    stroke: #7a1238;
+    stroke-width: 2.2;
+}
+
+/* Destacado dorado para "Vista Cliente" */
+.sidebar-menu-item.is-gold-highlight {
+    color: #e8c478;
+    font-weight: 600;
+}
+
+.sidebar-menu-item.is-gold-highlight svg {
+    stroke: #e8c478;
+}
+
+.sidebar-menu-item.is-gold-highlight:hover {
+    color: #f5d896;
+    background: rgba(232, 196, 120, 0.14);
+}
+
+/* Separador fino arriba de "Cerrar sesión" */
+.sidebar-menu-separator {
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Sidebar Bottom Decoration: Onda SVG con línea dorada + hielos centrados y completos */
+.sidebar-footer {
+    position: relative;
+    height: 126px;
+    width: 100%;
+    margin-top: auto;
+    pointer-events: none;
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+/* Ocultar la imagen vieja en recuadro en todas las vistas que comparten el sidebar */
+.sidebar-ice-img {
+    display: none !important;
+}
+
+.sidebar-gold-curve {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 76px;
+    z-index: 2;
+    display: block;
+}
+
+/* Hielos transparentes centrados (~176px de ancho), completos y sin recorte, sobre la onda dorada */
+.sidebar-footer::after {
+    content: '';
+    position: absolute;
+    /* Cubo de hielo grande con menta en la esquina inferior derecha (como el diseño):
+       sus bordes cortados coinciden con la orilla derecha e inferior del menú */
+    bottom: 0;
+    right: 0;
+    width: 178px;
+    height: 168px;
+    background: url('../img/diseno/sidebar-hielo-menta.png?v=2') no-repeat right bottom / contain;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* ─── Responsive: Sidebar colapsable a móvil ─── */
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 200;
+        width: 244px;
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(43, 11, 20, 0.4);
+        backdrop-filter: blur(3px);
+        z-index: 150;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+
+    .sidebar-overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .btn-sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--color-burgundy);
+        border: none;
+        color: #fff;
+        cursor: pointer;
+        flex-shrink: 0;
+        margin-right: 10px;
+    }
+
+    .btn-sidebar-toggle svg {
+        width: 20px;
+        height: 20px;
+        stroke: #fff;
+        stroke-width: 2;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+@media (min-width: 769px) {
+    .btn-sidebar-toggle {
+        display: none;
+    }
+}
+
+/* Logo nuevo (vaso de soda con estrellas) y "Soda" en dorado */
+.sidebar-logo-icon {
+    width: 72px;
+    height: 72px;
+}
+
+.sidebar-logo-icon img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    /* Brillo crema suave para que el borde vino del dibujo se separe del fondo */
+    filter: drop-shadow(0 0 6px rgba(255, 243, 224, 0.45));
+}
+
+.sidebar-brand-soda {
+    color: #d9b45a;
+}
+
+/* Menú lateral más compacto arriba (logo + nombre) y sin barra de desplazamiento visible */
+.sidebar-header {
+    padding: 22px 18px 12px;
+}
+
+.sidebar-logo {
+    gap: 2px;
+}
+
+.sidebar-logo-icon {
+    width: 60px;
+    height: 60px;
+}
+
+.sidebar-logo-icon img {
+    width: 58px;
+    height: 58px;
+}
+
+.sidebar-menu {
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* Edge antiguo */
+}
+
+.sidebar-menu::-webkit-scrollbar {  /* Chrome, Edge, Safari */
+    display: none;
+}
+
+/* ─── Menú lateral compacto: todo cabe sin desplazar y el hielo no tapa "Cerrar sesión" ─── */
+.sidebar-header {
+    padding: 18px 18px 8px;
+}
+
+.sidebar-brand-name {
+    font-size: 24px;
+}
+
+.sidebar-menu {
+    gap: 2px;
+    padding: 6px 14px;
+    overflow: visible;
+}
+
+.sidebar-menu-item {
+    padding: 8px 16px;
+}
+
+.sidebar-menu-separator {
+    margin-top: 4px;
+    padding-top: 6px;
+}
+
+.sidebar-footer {
+    height: 96px;
+}
+
+.sidebar-gold-curve {
+    height: 60px;
+}
+
+.sidebar-footer::after {
+    width: 132px;
+    height: 124px;
+}
+
+/* Pantallas bajas (portátiles pequeños): se achica aún más la decoración de abajo */
+@media (max-height: 540px) {
+    .sidebar-logo-icon,
+    .sidebar-logo-icon img {
+        width: 48px;
+        height: 48px;
+    }
+    .sidebar-brand-name {
+        font-size: 21px;
+    }
+    .sidebar-footer {
+        height: 70px;
+    }
+    .sidebar-footer::after {
+        width: 96px;
+        height: 90px;
+    }
+}
+
+/* ─── Punto medio: menos espacio vacío, sin volver a desbordar ─── */
+.sidebar-header {
+    padding: 26px 18px 12px;
+}
+
+.sidebar-logo-icon,
+.sidebar-logo-icon img {
+    width: 64px;
+    height: 64px;
+}
+
+.sidebar-brand-name {
+    font-size: 26px;
+}
+
+.sidebar-menu {
+    gap: 6px;
+    padding: 10px 14px;
+}
+
+.sidebar-menu-item {
+    padding: 10px 16px;
+}
+
+.sidebar-menu-separator {
+    margin-top: 8px;
+    padding-top: 10px;
+}
+
+.sidebar-footer {
+    height: 120px;
+}
+
+.sidebar-gold-curve {
+    height: 72px;
+}
+
+.sidebar-footer::after {
+    width: 160px;
+    height: 150px;
+}
+
+/* En pantallas bajas se mantiene la versión compacta */
+@media (max-height: 600px) {
+    .sidebar-header {
+        padding: 18px 18px 8px;
+    }
+    .sidebar-logo-icon,
+    .sidebar-logo-icon img {
+        width: 52px;
+        height: 52px;
+    }
+    .sidebar-brand-name {
+        font-size: 23px;
+    }
+    .sidebar-menu {
+        gap: 2px;
+        padding: 6px 14px;
+    }
+    .sidebar-menu-item {
+        padding: 8px 16px;
+    }
+    .sidebar-footer {
+        height: 84px;
+    }
+    .sidebar-footer::after {
+        width: 112px;
+        height: 104px;
+    }
+}

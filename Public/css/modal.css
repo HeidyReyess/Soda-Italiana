@@ -1,0 +1,228 @@
+/**
+ * Fancy Italian Soda - Order Modal & Dialog Styles (Tema Fresa & Borgoña)
+ */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(43, 11, 20, 0.45);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card {
+    background: #ffffff;
+    border: 1.5px solid rgba(242, 215, 222, 0.9);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 540px;
+    padding: 26px 30px;
+    box-shadow: 0 16px 48px rgba(100, 20, 40, 0.18);
+    transform: translateY(20px) scale(0.96);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #2b0b14;
+}
+
+.modal-backdrop.is-open .modal-card {
+    transform: translateY(0) scale(1);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f6dbe2;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2b0b14;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modal-close-btn {
+    background: transparent;
+    border: none;
+    color: #734853;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.15s;
+}
+
+.modal-close-btn:hover {
+    color: #e11d48;
+}
+
+.order-form-group {
+    margin-bottom: 16px;
+}
+
+.order-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a1825;
+    margin-bottom: 6px;
+}
+
+.order-select,
+.order-input {
+    width: 100%;
+    background: #fff5f7;
+    border: 1.5px solid #f6dbe2;
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: #2b0b14;
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.order-select:focus,
+.order-input:focus {
+    border-color: #d896a6;
+    background: #ffffff;
+}
+
+.order-sodas-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    max-height: 190px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.soda-select-item {
+    background: #fff5f7;
+    border: 1px solid #f6dbe2;
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.soda-item-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2b0b14;
+}
+
+.soda-item-qty {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.qty-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #f6dbe2;
+    color: #741d34;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.qty-btn:hover {
+    background: #fde3a7;
+    color: #360c16;
+}
+
+.qty-value {
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 16px;
+    text-align: center;
+    color: #2b0b14;
+}
+
+.order-summary-box {
+    background: #fff5f7;
+    border: 1px solid #f6dbe2;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.order-total-label {
+    font-size: 13.5px;
+    color: #734853;
+    font-weight: 600;
+}
+
+.order-total-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1f070e;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-cancel {
+    padding: 9px 18px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1.5px solid #f6dbe2;
+    color: #734853;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+    background: #ffe4e6;
+    color: #be123c;
+    border-color: #fecdd3;
+}
+
+.btn-submit-order {
+    padding: 10px 24px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #fde3a7 0%, #f9ce74 100%);
+    border: none;
+    color: #360c16;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(220, 160, 60, 0.3);
+    transition: all 0.2s;
+}
+
+.btn-submit-order:hover {
+    background: #ffd875;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(220, 160, 60, 0.45);
+}

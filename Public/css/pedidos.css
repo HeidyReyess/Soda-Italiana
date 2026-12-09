@@ -1,0 +1,1460 @@
+/**
+ * Fancy Italian Soda - Estilos Modularizados para Pedidos (pedidos.css)
+ * Rediseño Fase 22 — Paleta Burdeos (#7a1238), Dorado (#c9a14a / #f3cd72), Rosado Claro y Blanco
+ */
+
+.pedidos-main {
+    min-width: 0;
+}
+
+/* ─── 1. Encabezado de la Sección Pedidos ─── */
+.pedidos-topbar {
+    margin-bottom: 18px;
+}
+
+.pedidos-topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pedidos-header-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #981b47 0%, #7a1238 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(122, 18, 56, 0.26);
+}
+
+.pedidos-header-icon svg {
+    width: 27px;
+    height: 27px;
+    stroke: #ffffff;
+}
+
+.pedidos-heading-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pedidos-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pedidos-title {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    color: #7a1238;
+    margin: 0;
+    line-height: 1.1;
+    letter-spacing: -0.4px;
+}
+
+.pedidos-gold-leaf {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    transform: translateY(-1px);
+    filter: drop-shadow(0 2px 5px rgba(201, 161, 74, 0.35));
+}
+
+.pedidos-subtitle {
+    font-size: 14px;
+    color: #7c5661;
+    margin: 4px 0 0 0;
+    font-weight: 500;
+}
+
+/* ─── 2. Barra de Navegación Secundaria (Píldoras) ─── */
+.pedidos-subnav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px 0;
+    flex-wrap: wrap;
+}
+
+.subnav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 9px 20px;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    border: 1.5px solid #f0cfd8;
+    background: #ffffff;
+    color: #5c162d;
+    box-shadow: 0 3px 10px rgba(122, 18, 56, 0.045);
+    white-space: nowrap;
+}
+
+.subnav-btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: #7a1238;
+    flex-shrink: 0;
+}
+
+.subnav-btn:hover {
+    border-color: #d896a6;
+    color: #7a1238;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(122, 18, 56, 0.09);
+}
+
+.subnav-btn.is-active {
+    background: linear-gradient(135deg, #fce8b2 0%, #f2cb6e 100%);
+    color: #7a1238;
+    border-color: #dfb24a;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(214, 162, 48, 0.28);
+}
+
+.subnav-btn.is-active svg {
+    stroke: #7a1238;
+}
+
+/* ─── Banner de Pedido Exitoso (Inline, sin alert()) ─── */
+.order-success-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fffdf5 0%, #fef4d8 100%);
+    border: 1.5px solid #e6bf60;
+    box-shadow: 0 8px 24px rgba(201, 161, 74, 0.2);
+    animation: slideDownFade 0.3s ease;
+}
+
+.order-success-banner[hidden] {
+    display: none;
+}
+
+@keyframes slideDownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.order-success-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #981b47 0%, #7a1238 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.order-success-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: #ffffff;
+}
+
+.order-success-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.order-success-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.order-success-heading {
+    font-size: 15px;
+    font-weight: 800;
+    color: #7a1238;
+}
+
+.order-success-detail {
+    margin: 3px 0 0 0;
+    font-size: 13px;
+    color: #5d3642;
+    font-weight: 500;
+}
+
+.order-success-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.order-success-link {
+    background: #7a1238;
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 8px 15px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.order-success-link:hover {
+    background: #981b47;
+    transform: translateY(-1px);
+}
+
+.order-success-close {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid #e6c474;
+    background: #ffffff;
+    color: #7a1238;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-success-close:hover {
+    background: #fdf0f4;
+}
+
+/* ─── 3. Estructura Principal a 2 Columnas ─── */
+.pedidos-workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 390px;
+    gap: 24px;
+    align-items: start;
+}
+
+/* ─── 4. Columna Izquierda: Categorías y Bebidas ─── */
+.pedidos-catalog-area {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.ped-step-block {
+    min-width: 0;
+}
+
+.step-label {
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #4a1226;
+    margin: 0 0 12px 0;
+    letter-spacing: -0.1px;
+}
+
+/* Píldoras de Categorías */
+.ped-categories-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ped-cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 1.5px solid #f0cfd8;
+    color: #5c162d;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(122, 18, 56, 0.04);
+}
+
+.ped-cat-pill svg {
+    width: 17px;
+    height: 17px;
+    stroke: #7a1238;
+    flex-shrink: 0;
+}
+
+.ped-cat-pill:hover {
+    border-color: #d896a6;
+    color: #7a1238;
+    transform: translateY(-1px);
+}
+
+.ped-cat-pill.is-active {
+    background: linear-gradient(135deg, #fce8b2 0%, #f2cd72 100%);
+    border: 1.5px solid #dfb24a;
+    color: #7a1238;
+    box-shadow: 0 5px 14px rgba(214, 162, 48, 0.26);
+    font-weight: 700;
+}
+
+.ped-cat-pill.is-active svg {
+    stroke: #7a1238;
+}
+
+/* Cuadrícula de Bebidas (4 columnas en escritorio) */
+.ped-drinks-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ped-drink-card {
+    position: relative;
+    background: #ffffff;
+    border: 1.5px solid #f4d8e0;
+    border-radius: 22px;
+    padding: 14px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    user-select: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(122, 18, 56, 0.055);
+}
+
+.ped-drink-card:hover:not(.is-out-of-stock) {
+    transform: translateY(-3px);
+    border-color: #dfa6b5;
+    box-shadow: 0 10px 26px rgba(122, 18, 56, 0.1);
+}
+
+/* Estado cuando está en el pedido */
+.ped-drink-card.is-selected {
+    border-color: #e6bc5a;
+    background: #fffdf8;
+    box-shadow: 0 8px 22px rgba(212, 162, 52, 0.18);
+}
+
+/* Destello de borde dorado breve al agregar */
+.ped-drink-card.is-just-added {
+    border-color: #d69f2a;
+    box-shadow: 0 0 0 4px rgba(242, 203, 110, 0.45), 0 10px 26px rgba(201, 161, 74, 0.3);
+    animation: goldAddPulse 0.7s ease;
+}
+
+@keyframes goldAddPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(236, 188, 76, 0.65), 0 8px 22px rgba(201, 161, 74, 0.25);
+    }
+    55% {
+        box-shadow: 0 0 0 6px rgba(242, 203, 110, 0.32), 0 10px 26px rgba(201, 161, 74, 0.3);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(242, 203, 110, 0), 0 8px 22px rgba(212, 162, 52, 0.18);
+    }
+}
+
+/* Badge de cantidad discreto en esquina cuando ya fue agregada */
+.ped-qty-corner-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #fce5a4 0%, #e7b84c 100%);
+    border: 1.5px solid #d5a232;
+    color: #7a1238;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(176, 126, 22, 0.28);
+    z-index: 3;
+}
+
+/* Estado Agotado (stock === 0) */
+.ped-drink-card.is-out-of-stock {
+    opacity: 0.56;
+    background: #faf6f7;
+    border-color: #eadce0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.ped-drink-card.is-out-of-stock .ped-drink-thumb-img {
+    filter: grayscale(0.35);
+}
+
+/* Imagen del Producto (~120px de alto con esquinas redondeadas) */
+.ped-drink-thumb-wrap {
+    width: 100%;
+    height: 122px;
+    border-radius: 16px;
+    background: #fff7fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 12px;
+    padding: 4px;
+}
+
+.ped-drink-thumb-wrap.is-cover-wrap {
+    padding: 4px 0 0 0;
+    background: #0c2238;
+}
+
+.ped-drink-thumb-img {
+    max-width: 94%;
+    max-height: 114px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.ped-drink-thumb-img.is-cover {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    clip-path: inset(0 0 0 6%);
+    transform: none;
+}
+
+.ped-drink-card:hover:not(.is-out-of-stock) .ped-drink-thumb-img:not(.is-cover) {
+    transform: scale(1.05);
+}
+
+.ped-drink-card:hover:not(.is-out-of-stock) .ped-drink-thumb-img.is-cover {
+    transform: scale(1.04);
+}
+
+/* Nombre en burdeos negrita centrado en 2 líneas */
+.ped-drink-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: #7a1238;
+    margin: 0 0 4px 0;
+    line-height: 1.25;
+    min-height: 36px;
+}
+
+.ped-drink-line1 {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #7a1238;
+}
+
+.ped-drink-line2 {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #640e2d;
+}
+
+.ped-drink-stock-info {
+    font-size: 12px;
+    color: #847077;
+    text-align: center;
+    margin: 2px 0 12px 0;
+    font-weight: 500;
+}
+
+.ped-drink-stock-info strong {
+    color: #6b585f;
+    font-weight: 700;
+}
+
+/* Pie de tarjeta: Precio negro negrita + botón circular dorado "+" */
+.ped-drink-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
+    border-top: 1px solid #faedf1;
+}
+
+.ped-drink-price {
+    font-size: 15px;
+    font-weight: 800;
+    color: #18090f;
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+}
+
+.btn-round-add {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fce7aa 0%, #ecc058 100%);
+    color: #7a1238;
+    border: 1.5px solid #dfa938;
+    font-size: 20px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(214, 162, 48, 0.3);
+}
+
+.btn-round-add:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ffeeb8 0%, #f4cb66 100%);
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(214, 162, 48, 0.42);
+}
+
+.btn-round-add:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.btn-round-add.is-disabled,
+.btn-round-add:disabled {
+    background: #ece3e6;
+    border-color: #d9cbd0;
+    color: #9e8a91;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.ped-agotado-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-agotado {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ─── 5. Columna Derecha: Panel Detalle del Pedido (Sticky en escritorio) ─── */
+.ped-summary-panel {
+    position: sticky;
+    top: 20px;
+    background: #ffffff;
+    border: 1.5px solid #f4d8e0;
+    border-radius: 24px;
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(122, 18, 56, 0.065);
+}
+
+.summary-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px solid #f7e4ea;
+}
+
+.summary-header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: #fde8ee;
+    color: #7a1238;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.summary-header-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke: #7a1238;
+}
+
+.summary-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #7a1238;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Lista de Artículos / Estado Vacío */
+.summary-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 14px 0;
+    max-height: 235px;
+    overflow-y: auto;
+}
+
+.summary-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px 12px 14px;
+    gap: 10px;
+}
+
+.summary-empty-cup {
+    width: 74px;
+    height: 74px;
+    display: block;
+}
+
+.summary-empty-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #708096;
+    max-width: 260px;
+}
+
+.summary-empty-text strong {
+    color: #7a1238;
+    font-weight: 800;
+}
+
+/* Fila de bebida agregada */
+.summary-item-row {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    gap: 11px;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 14px;
+    background: #fff9fb;
+    border: 1px solid #f6dfe6;
+}
+
+.summary-item-img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #ffffff;
+    padding: 2px;
+    border: 1px solid #f4d8e0;
+}
+
+.summary-item-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.summary-item-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #360d1c;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.summary-item-size {
+    font-size: 11.5px;
+    color: #84606c;
+    margin-top: 2px;
+}
+
+.summary-item-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.summary-item-price {
+    font-size: 13px;
+    font-weight: 800;
+    color: #7a1238;
+    white-space: nowrap;
+}
+
+.summary-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.summary-qty-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #ffffff;
+    border: 1px solid #eed0d9;
+    border-radius: 9999px;
+    padding: 2px 8px;
+}
+
+.summary-qty-btn {
+    background: none;
+    border: none;
+    color: #7a1238;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+}
+
+.summary-qty-btn:hover {
+    color: #b01f4e;
+}
+
+.summary-qty-val {
+    color: #2b0b14;
+    font-size: 12.5px;
+    font-weight: 700;
+    min-width: 14px;
+    text-align: center;
+}
+
+.btn-remove-item {
+    background: none;
+    border: none;
+    color: #a17784;
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-remove-item:hover {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.btn-remove-item svg {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+}
+
+/* Sección Personalizaciones (opcional) */
+.customizations-section {
+    padding: 14px 0;
+    border-top: 1.5px solid #f7e4ea;
+}
+
+.customizations-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #7a1238;
+    margin-bottom: 12px;
+}
+
+.customizations-title svg {
+    width: 16px;
+    height: 16px;
+    stroke: #7a1238;
+}
+
+.size-picker-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.picker-label {
+    display: block;
+    font-size: 12.5px;
+    color: #5c2738;
+    font-weight: 700;
+}
+
+.size-pills-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.size-pill {
+    padding: 5px 12px;
+    border-radius: 9999px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid #f2d4dd;
+    background: #fff8fa;
+    color: #5c162d;
+    transition: all 0.2s ease;
+}
+
+.size-pill:hover {
+    border-color: #d896a6;
+    color: #7a1238;
+}
+
+.size-pill.is-active {
+    background: linear-gradient(135deg, #fce8b2 0%, #f2cb6e 100%);
+    color: #7a1238;
+    border-color: #dfb24a;
+    font-weight: 700;
+    box-shadow: 0 3px 8px rgba(214, 162, 48, 0.25);
+}
+
+/* Extras con checkboxes dorados */
+.extras-picker-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.extras-picker-row .picker-label {
+    margin-bottom: 2px;
+}
+
+.extra-item-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #3f1825;
+    cursor: pointer;
+    user-select: none;
+    padding: 5px 8px;
+    border-radius: 10px;
+    transition: background-color 0.15s ease;
+}
+
+.extra-item-line:hover {
+    background: #fff7fa;
+}
+
+.extra-checkbox-wrap {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 500;
+}
+
+.custom-checkbox {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid #d8a2b2;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+    flex-shrink: 0;
+}
+
+.custom-checkbox.checked {
+    background: linear-gradient(135deg, #fbe29d 0%, #e7b849 100%);
+    border-color: #d4a02c;
+    box-shadow: 0 2px 6px rgba(212, 160, 44, 0.35);
+}
+
+.custom-checkbox.checked::after {
+    content: "✓";
+    font-size: 12px;
+    font-weight: 900;
+    color: #7a1238;
+    line-height: 1;
+}
+
+.extra-price-tag {
+    font-size: 12.5px;
+    color: #7a525f;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Método de Pago en Píldoras */
+.payment-section {
+    padding: 13px 0;
+    border-top: 1.5px solid #f7e4ea;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.payment-pills-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.payment-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 8px;
+    border-radius: 9999px;
+    border: 1.5px solid #f2d4dd;
+    background: #ffffff;
+    color: #5c162d;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.payment-pill svg {
+    width: 14px;
+    height: 14px;
+    stroke: #7a1238;
+    flex-shrink: 0;
+}
+
+.payment-pill:hover {
+    border-color: #d896a6;
+    background: #fff8fa;
+}
+
+.payment-pill.is-active {
+    background: linear-gradient(135deg, #fce8b2 0%, #f2cb6e 100%);
+    border-color: #dfb24a;
+    color: #7a1238;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(214, 162, 48, 0.24);
+}
+
+/* Desglose de Precios (Subtotal & Extras) */
+.summary-breakdown {
+    padding-top: 13px;
+    border-top: 1.5px solid #f7e4ea;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.breakdown-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+}
+
+.breakdown-row span:first-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #6b4c57;
+    font-weight: 600;
+}
+
+.breakdown-row span:first-child svg {
+    stroke: #c9a14a;
+}
+
+.breakdown-row span:last-child {
+    font-weight: 700;
+    color: #2b0b14;
+}
+
+/* Banner Dorado Degradado: Total a pagar */
+.banner-total-pagar {
+    background: linear-gradient(135deg, #fdeab7 0%, #f3cc6d 55%, #e8b84b 100%);
+    border: 1.5px solid #dfa938;
+    border-radius: 16px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 15px 0;
+    box-shadow: 0 6px 18px rgba(214, 162, 48, 0.28);
+}
+
+.total-pagar-label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #6b1132;
+}
+
+.total-pagar-val {
+    font-size: 22px;
+    font-weight: 800;
+    color: #7a1238;
+    letter-spacing: -0.4px;
+}
+
+/* Confirmación inline para vaciar pedido */
+.cancel-confirm-inline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    background: #fff1f4;
+    border: 1px solid #f3bccb;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #7a1238;
+}
+
+.cancel-confirm-inline[hidden] {
+    display: none;
+}
+
+.cancel-confirm-btns {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-cancel-inline-no,
+.btn-cancel-inline-yes {
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-cancel-inline-no {
+    background: #ffffff;
+    border-color: #e6c6d0;
+    color: #5c2738;
+}
+
+.btn-cancel-inline-yes {
+    background: #dc2626;
+    color: #ffffff;
+}
+
+/* Acciones Inferiores (Cancelar / Confirmar Pedido) */
+.summary-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-order-cancel {
+    background: #ffffff;
+    border: 1.5px solid #f1cad5;
+    color: #7a1238;
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-order-cancel:hover {
+    border-color: #e11d48;
+    color: #be123c;
+    background: #fff1f4;
+}
+
+.btn-order-cancel svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+.btn-order-confirm {
+    flex: 1;
+    background: linear-gradient(135deg, #fce7aa 0%, #ecc058 100%);
+    border: 1.5px solid #dda938;
+    color: #7a1238;
+    padding: 11px 18px;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    box-shadow: 0 5px 16px rgba(214, 162, 48, 0.3);
+    white-space: nowrap;
+}
+
+.btn-order-confirm:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ffefb9 0%, #f4cb66 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 7px 20px rgba(214, 162, 48, 0.42);
+}
+
+.btn-order-confirm:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.btn-order-confirm svg {
+    width: 17px;
+    height: 17px;
+    stroke: #7a1238;
+}
+
+/* ─── 6. Pestañas Secundarias (Tabla estilo Dashboard Admin Fase 19) ─── */
+.pedidos-tab-content {
+    display: none;
+    width: 100%;
+}
+
+.pedidos-tab-content.is-active {
+    display: block;
+}
+
+.ped-btn-go-new {
+    cursor: pointer;
+    font-family: var(--font-sans);
+}
+
+.ped-btn-go-new:hover {
+    background: #fde8ee;
+    border-color: #d896a6;
+}
+
+/* ─── 7. Botón Flotante Móvil ("Ver pedido (N)") ─── */
+.mobile-cart-fab {
+    display: none;
+}
+
+.mobile-cart-fab[hidden] {
+    display: none !important;
+}
+
+/* ─── 8. Responsive Breakpoints ─── */
+/* Pantallas de altura estándar (ej. 1536x864): compactar levemente el panel derecho para que quepa completo sin cortar botones */
+@media (max-height: 920px) and (min-width: 1101px) {
+    .pedidos-main {
+        padding-top: 18px;
+    }
+
+    .pedidos-topbar {
+        margin-bottom: 12px;
+    }
+
+    .pedidos-subnav {
+        margin-bottom: 14px;
+    }
+
+    .ped-summary-panel {
+        top: 14px;
+        padding: 16px 18px 16px;
+    }
+
+    .summary-header {
+        padding-bottom: 10px;
+    }
+
+    .summary-items-list {
+        padding: 10px 0;
+        gap: 8px;
+        max-height: 175px;
+    }
+
+    .summary-empty-state {
+        padding: 8px 8px 6px;
+        gap: 6px;
+    }
+
+    .summary-empty-cup {
+        width: 56px;
+        height: 56px;
+    }
+
+    .customizations-section {
+        padding: 10px 0;
+    }
+
+    .customizations-title {
+        margin-bottom: 8px;
+    }
+
+    .size-picker-row {
+        margin-bottom: 9px;
+    }
+
+    .extras-picker-row {
+        gap: 4px;
+    }
+
+    .extra-item-line {
+        padding: 3px 6px;
+    }
+
+    .payment-section {
+        padding: 10px 0;
+        gap: 7px;
+    }
+
+    .summary-breakdown {
+        padding-top: 10px;
+        gap: 6px;
+    }
+
+    .banner-total-pagar {
+        padding: 10px 15px;
+        margin: 10px 0;
+    }
+
+    .total-pagar-val {
+        font-size: 20px;
+    }
+
+    .btn-order-cancel,
+    .btn-order-confirm {
+        padding: 9px 14px;
+    }
+}
+
+/* Pantallas medianas: 3 columnas en cuadrícula de bebidas */
+@media (max-width: 1339px) {
+    .ped-drinks-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pedidos-workspace-grid {
+        grid-template-columns: minmax(0, 1fr) 365px;
+    }
+}
+
+/* Tablet y pantallas estrechas: panel detalle debajo de las bebidas */
+@media (max-width: 1100px) {
+    .pedidos-workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ped-summary-panel {
+        position: static;
+        top: auto;
+    }
+
+    .ped-drinks-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mobile-cart-fab {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 120;
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 12px 18px;
+        border-radius: 9999px;
+        border: 1.5px solid #e4b64c;
+        background: linear-gradient(135deg, #981b47 0%, #7a1238 100%);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 10px 26px rgba(122, 18, 56, 0.36);
+    }
+
+    .mobile-cart-fab svg {
+        width: 18px;
+        height: 18px;
+        stroke: #fde5a2;
+    }
+}
+
+/* Tablet vertical: 2 columnas */
+@media (max-width: 820px) {
+    .ped-drinks-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pedidos-title {
+        font-size: 28px;
+    }
+
+    .pedidos-header-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .pedidos-subnav {
+        gap: 8px;
+    }
+
+    .subnav-btn {
+        padding: 8px 15px;
+        font-size: 13px;
+        min-height: 38px;
+    }
+
+    .order-success-banner {
+        flex-wrap: wrap;
+    }
+}
+
+/* Celular (390px): 1 columna, cero scroll horizontal */
+@media (max-width: 768px) {
+    .pedidos-layout .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 260px;
+        height: 100vh;
+    }
+
+    .pedidos-layout .btn-sidebar-toggle {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 110;
+        margin: 0;
+        box-shadow: 0 4px 12px rgba(122, 18, 56, 0.28);
+    }
+
+    .dashboard-main.pedidos-main {
+        padding-top: 64px;
+    }
+}
+
+@media (max-width: 520px) {
+    .pedidos-topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .pedidos-topbar-title {
+        gap: 12px;
+    }
+
+    .pedidos-title {
+        font-size: 25px;
+    }
+
+    .pedidos-gold-leaf {
+        width: 22px;
+        height: 22px;
+    }
+
+    .pedidos-subtitle {
+        font-size: 12.5px;
+    }
+
+    .pedidos-subnav {
+        gap: 7px;
+        margin-bottom: 16px;
+    }
+
+    .subnav-btn {
+        padding: 7px 12px;
+        font-size: 12px;
+        min-height: 36px;
+    }
+
+    .ped-categories-row {
+        gap: 7px;
+    }
+
+    .ped-cat-pill {
+        padding: 7px 13px;
+        font-size: 12.5px;
+        min-height: 36px;
+    }
+
+    .ped-drinks-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .ped-summary-panel {
+        padding: 18px 16px;
+        border-radius: 20px;
+    }
+
+    .size-picker-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .payment-pills-group {
+        gap: 6px;
+    }
+
+    .payment-pill {
+        font-size: 12px;
+        padding: 8px 6px;
+    }
+
+    .summary-actions-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-order-cancel,
+    .btn-order-confirm {
+        width: 100%;
+    }
+}

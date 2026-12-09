@@ -1,0 +1,362 @@
+/**
+ * Fancy Italian Soda - Responsive Styles
+ */
+@media (max-width: 1200px) {
+    .dashboard-main {
+        padding: 20px 24px 30px;
+    }
+
+    .kpi-row {
+        gap: 12px;
+    }
+
+    .dashboard-bottom-grid {
+        grid-template-columns: 1.4fr 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-drinks-row {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .banner-title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar-menu {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 8px 12px;
+    }
+
+    .sidebar-menu-item {
+        white-space: nowrap;
+        padding: 8px 14px;
+        font-size: 12.5px;
+    }
+
+    .dashboard-main {
+        padding: 16px;
+    }
+
+    .dashboard-topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .dashboard-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 20px;
+    }
+
+    .banner-image-wrap {
+        position: relative;
+        width: 100%;
+        height: 160px;
+        margin-top: 16px;
+    }
+
+    .banner-drinks-img {
+        mask-image: none;
+        -webkit-mask-image: none;
+        border-radius: 12px;
+    }
+
+    .catalog-drinks-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .kpi-row {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-drinks-row {
+        grid-template-columns: 1fr;
+    }
+
+    .user-info {
+        display: none;
+    }
+}
+
+/* ─── Celular (≤ 480px): página de inicio y Nosotros más ordenadas ─── */
+@media (max-width: 480px) {
+    /* Botones "Iniciar Sesión" / "Crear Cuenta" más pequeños en la barra de arriba */
+    .nav-actions {
+        gap: 6px;
+    }
+    .nav-actions .btn-nav-login,
+    .nav-actions .btn-nav-register {
+        padding: 6px 12px;
+        font-size: 12.5px;
+    }
+
+    /* Título del inicio: "Fancy Italian" en una línea y "Soda" centrado debajo */
+    .hero-title {
+        font-size: 40px !important;
+        line-height: 1.08;
+        text-align: center;
+    }
+    .hero-title-soda {
+        display: block;
+        margin-top: 2px;
+    }
+    .hero-title-leaf-svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    /* Encabezados de sección: título arriba y enlace "Ver todos…" debajo, sin partirse */
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+    .section-title {
+        font-size: 26px;
+    }
+    .section-link {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+}
+
+/* ─── Celular (≤ 768px): paneles de admin y cliente ───
+   El menú lateral es un cajón que se abre con ☰ (no ocupa espacio arriba),
+   el botón ☰ queda arriba a la izquierda y la etiqueta de rol arriba a la derecha. */
+@media (max-width: 768px) {
+    body .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 244px;
+        height: 100vh;
+    }
+    body .sidebar-menu {
+        flex-direction: column;
+        overflow-x: visible;
+    }
+    body .sidebar-menu-item {
+        white-space: normal;
+        font-size: 13.5px;
+    }
+
+    body .btn-sidebar-toggle {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 210;
+        margin: 0;
+        box-shadow: 0 4px 12px rgba(122, 18, 56, 0.3);
+    }
+
+    body .dashboard-main {
+        padding-top: 64px;
+    }
+
+    body .dashboard-topbar {
+        gap: 10px;
+    }
+    body .dashboard-topbar .topbar-actions {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        width: auto;
+        z-index: 205;
+        gap: 8px;
+    }
+    body .greeting-subtitle {
+        font-size: 13.5px;
+    }
+}
+
+/* Celular: menú lateral por encima de todo al abrirse y sin desplazamiento lateral */
+@media (max-width: 768px) {
+    body .sidebar {
+        z-index: 230;
+        transform: translateX(-100%);
+        transition: transform 0.28s ease;
+    }
+    body .sidebar.is-open {
+        transform: translateX(0);
+    }
+    body .sidebar-overlay {
+        z-index: 220;
+    }
+    /* Con el menú abierto, el botón ☰ y la etiqueta de rol se ocultan */
+    body.sidebar-abierto .btn-sidebar-toggle,
+    body.sidebar-abierto .dashboard-topbar .topbar-actions {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    html, body {
+        overflow-x: hidden;
+    }
+    body .dashboard-main {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+    /* Encabezados de los paneles ("Mis Bebidas Favoritas" + "Ver favoritos") se acomodan */
+    body .panel-header,
+    body .panel-head,
+    body .section-head {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
+/* ─── Celular: páginas del administrador ─── */
+@media (max-width: 768px) {
+    /* Inventario ya tiene su propio espacio arriba: no se suma dos veces */
+    body .dashboard-main.inv-main {
+        padding-top: 0;
+    }
+
+    /* Tablas (pedidos, clientes, inventario, reportes): se deslizan de lado dentro de su caja,
+       sin cortarse ni empujar la página */
+    body .dashboard-main table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+    }
+
+    /* Panel de notificaciones de la campana: cabe en la pantalla */
+    body .notif-dropdown-panel {
+        position: fixed;
+        top: 64px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-width: none;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    /* Buscador del panel admin a todo el ancho */
+    body .topbar-search-wrap {
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Títulos grandes de las páginas un poco más pequeños */
+    body .dashboard-main h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Tarjetas de números (admin y cliente) en una sola columna */
+    body .kpi-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Celular: la etiqueta de rol (y la campana) se quedan arriba y se van al bajar, no flotan fijas */
+@media (max-width: 768px) {
+    body .dashboard-main {
+        position: relative;
+    }
+    body .dashboard-topbar .topbar-actions {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+    }
+}
+
+/* Celular: la etiqueta de rol se alinea con el botón ☰ (arriba), no encima del título de la página */
+@media (max-width: 768px) {
+    body .dashboard-topbar,
+    body .dashboard-topbar.pedidos-topbar,
+    body .dashboard-topbar.inv-topbar {
+        position: static;
+    }
+    body .dashboard-main > .dashboard-topbar .topbar-actions,
+    body .dashboard-main .dashboard-topbar .topbar-actions {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 205;
+    }
+}
+
+/* Celular: los buscadores miden solo su alto normal (antes el "ancho base" se volvía alto en columna) */
+@media (max-width: 768px) {
+    body .topbar-search-wrap,
+    body .admin-dashboard-main .topbar-search-wrap,
+    body .inv-search-wrap {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        height: auto;
+    }
+
+    /* Saludo del admin: el nombre completo puede bajar de línea en vez de cortarse */
+    body .admin-dashboard-main .greeting-title,
+    body .admin-dashboard-main .greeting-subtitle {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+    body .admin-dashboard-main .greeting-title {
+        font-size: 22px;
+        padding-right: 100px;
+    }
+}
+
+/* Celular: las ventanas emergentes (ajustar stock, editar producto, etc.) caben en la pantalla
+   y se desplazan por dentro: se ven el título arriba y los botones abajo */
+@media (max-width: 768px) {
+    body .inv-modal-overlay,
+    body .modal-backdrop {
+        align-items: center;
+        padding: 12px;
+    }
+    body .inv-modal-card,
+    body .modal-card {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        margin: 0;
+    }
+}

@@ -1,0 +1,370 @@
+/**
+ * Fancy Italian Soda - Hero Section Styles (Fiel al Mockup Oficial)
+ * Paleta Vino/Burdeos (#7a1238), Dorado (#c9a24a), Rosa Claro (#fbe9f0)
+ */
+
+.hero-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 44px 0;
+    background: linear-gradient(90deg, #fcebf1 0%, #faeff3 42%, #f4d6e6 78%, #eed0e2 100%);
+    min-height: 455px;
+    overflow: hidden;
+}
+
+/* Hojas verdes decorativas en los bordes (sin tapar texto y sin recuadro de fondo) */
+.hero-leaf-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 95px;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: multiply;
+    /* Recorta el diminuto resto burdeos en el borde derecho-medio de hoja-izq.png sin tocar las hojas */
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 78% 45%, 78% 100%, 0 100%);
+}
+
+.hero-leaf-right {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 66px;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+    mix-blend-mode: multiply;
+}
+
+/* ─── Hero Content (Columna Izquierda) ─── */
+.hero-content {
+    max-width: 680px;
+    flex-shrink: 0;
+    z-index: 8;
+    position: relative;
+    padding-bottom: 50px;
+    margin-left: 55px;
+}
+
+.hero-tagline-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.hero-tagline-line {
+    width: 38px;
+    height: 1.5px;
+    background: var(--color-burgundy);
+    opacity: 0.7;
+}
+
+.hero-tagline-text {
+    font-size: 11.5px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--color-burgundy);
+    font-weight: 700;
+}
+
+/* Título "Sodas Italianas" ~80px en Playfair Display bold itálica en una sola línea */
+.hero-title {
+    font-family: var(--font-serif);
+    font-size: 80px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--color-burgundy);
+    line-height: 1.05;
+    margin: 6px 0 14px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+    letter-spacing: -0.5px;
+}
+
+.hero-title-leaf-svg {
+    width: 44px;
+    height: 44px;
+    stroke: var(--color-gold);
+    fill: none;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+    transform: translateY(-4px);
+}
+
+.hero-subtitle {
+    font-size: 17px;
+    color: #421622;
+    line-height: 1.45;
+    margin: 0 0 22px 0;
+    max-width: 450px;
+    font-weight: 500;
+}
+
+/* ─── Fila de 3 Beneficios Destacados ─── */
+.hero-features-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+}
+
+.hero-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-burgundy);
+    line-height: 1.25;
+}
+
+.hero-feature-divider {
+    width: 1px;
+    height: 26px;
+    background: rgba(122, 18, 56, 0.22);
+}
+
+.hero-feature-icon-svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--color-burgundy);
+    stroke-width: 2;
+    fill: none;
+    flex-shrink: 0;
+}
+
+/* ─── Botón "Explorar Productos →" ─── */
+.btn-hero-explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 28px;
+    border-radius: 9999px;
+    background: var(--color-burgundy);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(122, 18, 56, 0.3);
+    transition: all var(--transition-fast);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-hero-explore:hover {
+    background: var(--color-burgundy-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 22px rgba(122, 18, 56, 0.42);
+}
+
+.btn-hero-explore svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+}
+
+.btn-hero-explore .explore-arrow {
+    font-size: 17px;
+    margin-left: 2px;
+    transition: transform var(--transition-fast);
+}
+
+.btn-hero-explore:hover .explore-arrow {
+    transform: translateX(4px);
+}
+
+/* ─── Imagen Hero (Columna Derecha: composición completa sobre superficie rosada clara y onda delgada debajo) ─── */
+.hero-image-wrap {
+    position: relative;
+    width: 55%;
+    max-width: 920px;
+    z-index: 5;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    align-self: flex-end;
+    margin-right: -44px;
+    margin-bottom: 26px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Superficie rosada clara continua detrás de la base de las sodas */
+.hero-image-wrap::before {
+    content: "";
+    position: absolute;
+    left: 2%;
+    right: -2%;
+    bottom: -26px;
+    height: 110px;
+    background: radial-gradient(ellipse 84% 72% at 50% 62%, #f8dce9 0%, #fae7f0 56%, rgba(251, 233, 240, 0) 100%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero-drinks-img {
+    width: 100%;
+    height: auto;
+    max-height: 390px;
+    object-fit: contain;
+    object-position: bottom right;
+    display: block;
+    filter: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, transparent 6px, black 18%, black calc(100% - 14px), transparent 100%),
+        linear-gradient(to right, transparent 0%, black 11%, black 85%, transparent 96%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to bottom, transparent 0%, transparent 6px, black 18%, black calc(100% - 14px), transparent 100%),
+        linear-gradient(to right, transparent 0%, black 11%, black 85%, transparent 96%);
+    mask-composite: intersect;
+}
+
+/* ─── Onda Divisoria Inferior: Delgada, subiendo suavemente hacia la derecha bajo la composición ─── */
+.hero-waves-divider-svg {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 66px;
+    z-index: 7;
+    pointer-events: none;
+}
+
+/* ─── Onda al Pie de Página (Footer Wave) ─── */
+.page-footer-wave-wrap {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    margin-top: 30px;
+}
+
+.page-footer-wave-svg {
+    width: 100%;
+    height: 65px;
+    display: block;
+}
+
+/* ─── Responsive Hero ─── */
+@media (max-width: 1440px) {
+    .hero-image-wrap {
+        width: 56%;
+        margin-left: -40px;
+        margin-bottom: 26px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .hero-title {
+        font-size: 60px;
+    }
+    .hero-image-wrap {
+        width: 54%;
+        margin-left: -20px;
+        margin-bottom: 24px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px 0;
+    }
+
+    .hero-leaf-left {
+        width: 58px;
+    }
+
+    .hero-leaf-right {
+        width: 44px;
+        top: 30px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        margin-left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 16px;
+    }
+
+    .hero-title {
+        font-size: 42px;
+        white-space: normal;
+        justify-content: center;
+    }
+
+    .hero-image-wrap {
+        width: calc(100% + 40px);
+        max-width: none;
+        justify-content: center;
+        align-self: center;
+        margin: 0 -20px 0 -20px;
+    }
+
+    .hero-drinks-img {
+        width: 100%;
+        height: auto;
+        max-height: 280px;
+        -webkit-mask-image:
+            linear-gradient(to bottom, transparent 0%, transparent 4px, black 18%, black 100%),
+            linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+        mask-image:
+            linear-gradient(to bottom, transparent 0%, transparent 4px, black 18%, black 100%),
+            linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+    }
+
+    .hero-waves-divider-svg {
+        height: 48px;
+    }
+}
+
+/* ─── Título "Fancy Italian Soda": "Soda" en dorado con trazo curvo debajo ─── */
+.hero-title {
+    font-size: 72px;
+}
+
+.hero-title-soda {
+    position: relative;
+    display: inline-block;
+    color: var(--color-gold);
+}
+
+.hero-title-soda::after {
+    content: "";
+    position: absolute;
+    left: -32%;
+    right: -4%;
+    bottom: -14px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20' preserveAspectRatio='none'%3E%3Cpath d='M3 17 C 45 6, 105 2, 157 6' fill='none' stroke='%23c9a24a' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    pointer-events: none;
+}
+
+@media (max-width: 1360px) {
+    .hero-title {
+        font-size: 60px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: 44px;
+        white-space: normal;
+    }
+}

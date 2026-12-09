@@ -1,0 +1,5 @@
+# Carpeta de fotos de perfil: solo imágenes, nunca ejecutar código
+<FilesMatch "\.(php|phtml|php\d|phar|pl|py|cgi|sh|html?|js)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

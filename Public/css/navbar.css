@@ -1,0 +1,324 @@
+/**
+ * Fancy Italian Soda - Navbar Styles (Fiel al Mockup Oficial)
+ * Paleta Vino/Burdeos (#7a1238), Dorado (#c9a24a) y Rosa Claro (#fbe9f0)
+ */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 44px;
+    background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid var(--color-pink-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 18px rgba(122, 18, 56, 0.05);
+    gap: 16px;
+}
+
+/* ─── Logo de Marca ─── */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: transform var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.nav-logo:hover {
+    transform: scale(1.02);
+}
+
+.nav-logo .logo-icon-svg {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-logo .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+}
+
+.nav-logo .brand-name {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--color-burgundy);
+    letter-spacing: -0.4px;
+}
+
+/* ─── Menú de Enlaces ─── */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    color: #421622;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    padding: 6px 12px;
+    border-radius: 9999px;
+}
+
+.nav-links a:hover {
+    color: var(--color-burgundy);
+    background-color: var(--color-pink-soft);
+}
+
+/* Enlace activo "Inicio" en píldora burdeos con texto blanco */
+.nav-links a.nav-item-active {
+    background: var(--color-burgundy) !important;
+    color: #ffffff !important;
+    padding: 7px 20px;
+    border-radius: 9999px;
+    font-weight: 700;
+    box-shadow: 0 3px 12px rgba(122, 18, 56, 0.25);
+}
+
+.nav-links a.nav-item-active:hover {
+    background: var(--color-burgundy-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* ─── Buscador en Forma de Píldora ─── */
+.nav-search-form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 180px;
+    max-width: 260px;
+    flex: 1;
+}
+
+.nav-search-icon {
+    position: absolute;
+    left: 14px;
+    width: 15px;
+    height: 15px;
+    stroke: #8c5565;
+    stroke-width: 2;
+    fill: none;
+    pointer-events: none;
+}
+
+.nav-search-input {
+    width: 100%;
+    padding: 8px 14px 8px 36px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(220, 180, 192, 0.9);
+    background: #ffffff;
+    font-size: 12.5px;
+    color: var(--text-dark);
+    outline: none;
+    transition: all var(--transition-fast);
+}
+
+.nav-search-input::placeholder {
+    color: #9c6c7b;
+    font-size: 12.5px;
+}
+
+.nav-search-input:focus {
+    border-color: var(--color-burgundy);
+    box-shadow: 0 0 0 3px rgba(122, 18, 56, 0.1);
+}
+
+/* ─── Botones de Acción de Usuario ─── */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btn-nav-login,
+.btn-nav-register {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+/* Botón Iniciar Sesión (Contorno fino sutil idéntico al mockup) */
+.btn-nav-login {
+    border: 1px solid #d4b5be;
+    color: #2b0b14;
+    background: #ffffff;
+    font-weight: 500;
+}
+
+.btn-nav-login:hover {
+    border-color: var(--color-burgundy);
+    color: var(--color-burgundy);
+    background: var(--color-pink-soft);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(122, 18, 56, 0.08);
+}
+
+.btn-nav-login svg {
+    width: 15px;
+    height: 15px;
+    stroke: #2b0b14;
+    stroke-width: 1.8;
+    fill: none;
+}
+
+/* Botón Crear Cuenta (Relleno sólido burdeos) */
+.btn-nav-register {
+    background: var(--color-burgundy) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    border: 1.5px solid var(--color-burgundy) !important;
+    box-shadow: 0 4px 14px rgba(122, 18, 56, 0.25);
+}
+
+.btn-nav-register:hover {
+    background: var(--color-burgundy-hover);
+    border-color: var(--color-burgundy-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(122, 18, 56, 0.35);
+}
+
+.btn-nav-register svg {
+    width: 15px;
+    height: 15px;
+    stroke: #ffffff;
+    stroke-width: 2;
+    fill: none;
+}
+
+/* Botón Menú Hamburguesa para Móvil */
+.btn-nav-hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--color-burgundy);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+}
+
+.btn-nav-hamburger svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+/* ─── Responsive Navbar ─── */
+@media (max-width: 1040px) {
+    .main-nav {
+        padding: 12px 24px;
+    }
+    .nav-links {
+        gap: 8px;
+    }
+    .nav-search-form {
+        max-width: 190px;
+    }
+}
+
+@media (max-width: 900px) {
+    .btn-nav-hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 16px 24px;
+        border-bottom: 1.5px solid var(--color-pink-border);
+        box-shadow: 0 10px 24px rgba(122, 18, 56, 0.1);
+        gap: 12px;
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-search-form {
+        display: none; /* Se oculta o integra en el menú en pantallas chicas */
+    }
+}
+
+/* ─── Logo "Fancy Italian Soda": "Soda" en dorado ─── */
+.nav-logo .brand-soda {
+    position: relative;
+    display: inline-block;
+    color: var(--color-gold);
+}
+
+/* ─── Pantallas medianas (laptops 1041–1500px): el nombre "Fancy Italian Soda" es largo,
+       se compacta la barra para que logo, menú, buscador y botones quepan en una fila ─── */
+@media (min-width: 1041px) and (max-width: 1500px) {
+    .main-nav {
+        padding: 8px 24px;
+        gap: 12px;
+    }
+
+    .nav-logo {
+        gap: 8px;
+    }
+
+    .nav-logo .brand-name {
+        font-size: 29px;
+        white-space: nowrap;
+    }
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .nav-links a {
+        padding: 6px 10px;
+    }
+
+    .nav-links a.nav-item-active {
+        padding: 7px 16px;
+    }
+
+    .nav-search-form {
+        min-width: 140px;
+        max-width: 190px;
+    }
+
+    .nav-actions {
+        gap: 8px;
+    }
+}
